@@ -16,43 +16,227 @@
   <!-- END: header -->
 
 
-  <div class="container traceproduce" style="width: 100%;">
+  <!-- SHINY UI INJECTIONS -->
+  <style>
+    /* Modern Shiny Styling */
+    body {
+        background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%) !important;
+        font-family: 'Inter', 'Roboto', sans-serif;
+    }
+
+    .title-global {
+        background: linear-gradient(90deg, #1b8a34, #20c997);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 900;
+        font-size: 2.8rem;
+    }
+
+    .search-wrapper {
+        position: relative;
+        max-width: 600px;
+        margin: 0 auto 40px auto;
+    }
+
+    .search-input {
+        width: 100%;
+        padding: 15px 25px 15px 55px;
+        border-radius: 50px;
+        border: 2px solid rgba(40, 167, 69, 0.2);
+        font-size: 1.1rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+        background: rgba(255, 255, 255, 0.9);
+    }
+    
+    .search-input:focus {
+        outline: none;
+        border-color: #28a745;
+        box-shadow: 0 15px 40px rgba(40, 167, 69, 0.15);
+    }
+
+    .search-icon {
+        position: absolute;
+        left: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #888;
+        font-size: 1.2rem;
+    }
+
+    /* Card Aesthetics */
+    .produce-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        overflow: hidden;
+        height: 100%;
+        position: relative;
+    }
+
+    .produce-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 15px 45px rgba(31, 38, 135, 0.2);
+    }
+
+    .badge-premium {
+        position: absolute;
+        top: 15px;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 0.8rem;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        z-index: 10;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .badge-blockchain {
+        right: 15px;
+        background: linear-gradient(45deg, #10B981, #059669);
+        color: white;
+    }
+
+    .badge-organic {
+        left: 15px;
+        background: linear-gradient(45deg, #F59E0B, #D97706);
+        color: white;
+    }
+
+    .card-img-wrapper {
+        position: relative;
+        height: 220px;
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .card-img-top {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .produce-card:hover .card-img-top {
+        transform: scale(1.08); /* slight zoom on hover */
+    }
+
+    .qr-modal-content {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-radius: 24px;
+        border: 1px solid rgba(255,255,255,0.8);
+        box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        text-align: center;
+        padding: 30px;
+    }
+    .qr-canvas-container {
+        background: white;
+        padding: 15px;
+        border-radius: 16px;
+        display: inline-block;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+        margin: 20px 0;
+    }
+  </style>
+
+  <div class="container traceproduce" style="width: 100%; min-height: 80vh; padding-top: 20px;">
     <div class="row align-items-center justify-content-center">
-      <div class="title col-12 title-global-container">
-        <h3 class="title-global">Trace Produce</h3>
+      <div class="title col-12 title-global-container mb-4 text-center">
+        <h3 class="title-global">Digital Produce Showcase</h3>
+        <p class="text-center" style="font-size:1.1rem; color:#555; margin-bottom: 20px;">
+           Browse our latest fresh harvests. Click directly on any crop to view its completely transparent, verified Web3 timeline.
+        </p>
       </div>
-      <!-- START TRACE PRODUCE-->
-      <div class="col-md-6 col-md-offset-3">
-        <!-- col-md-offset-3 class that will offset by 3 columns, given that Bootstrap has a 12-column grid this will put a col-md-6 element right in the center. -->
+
+      <!-- Live Search Bar -->
+      <div class="col-12 px-4">
+        <div class="search-wrapper">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" id="produceSearch" class="search-input" placeholder="Search by crop name, farmer, or batch ID...">
+        </div>
+      </div>
+
+      <div class="col-12 px-4">
         <%- include('partials/notificationbar'); %>
-        <h5>Produce Search Form</h5>
-        <form id="search_form">
-          <div class="form-group">
-            <input type="text" id="search_term" class="form-control" placeholder="Enter Produce Name, Harvest ID or Storage ID" required>
-          </div>
-          <div class="form-group">
-            <button class="btn btn-primary">Search</button>
-          </div>
-        </form>
-        <hr>
+        <div class="row" id="produceGrid">
+          <% if(typeof catalog != "undefined" && catalog && catalog.length > 0) { %>
+            <% for(let i=0; i < catalog.length; i++) { %>
+               
+               <% 
+                  // Calculate dynamic badges
+                  let isVerified = (catalog[i].harvest_bool_added_to_blockchain !== 'false' && catalog[i].harvest_bool_added_to_blockchain !== null);
+                  let descJSON = catalog[i].harvest_description_json || "";
+                  let isOrganic = descJSON.includes("Organic") || descJSON.includes("Pesticide Free");
+                  let imgSource = catalog[i].harvest_image_url ? catalog[i].harvest_image_url : `/images/produce_images/${catalog[i].harvest_logid}.jpeg`;
+                  let supplierName = catalog[i].harvest_supplierName || "Independent Farmer";
+               %>
 
-        <text id="search_result_title"></text>
-        <br>
-        <text id="search_result_title_storage"></text>
-        <div id="search_result_storage" style="display: none">
-          <ul id="search_result_storage"></ul>
-        </div>
-        <br>
-        <text id="search_result_title_harvest"></text>
-        <div id="search_result_harvest" style="display: none">
-          <ul id="search_result_harvest"></ul>
-        </div>
+               <div class="col-md-4 mb-4 produce-item">
+                 <div class="card produce-card">
+                   <!-- Dynamic Badges -->
+                   <% if(isVerified) { %>
+                     <span class="badge-premium badge-blockchain"><i class="fas fa-check-circle"></i> Web3 Verified</span>
+                   <% } %>
+                   <% if(isOrganic) { %>
+                     <span class="badge-premium badge-organic"><i class="fas fa-leaf"></i> Organic</span>
+                   <% } %>
 
-        <div class="alert-danger" id="error-group" style="display: none">
-          <ul id="errors"></ul>
+                   <div class="card-img-wrapper">
+                     <img src="<%= imgSource %>" class="card-img-top" alt="<%= catalog[i].harvest_produceName %>" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=800';">
+                   </div>
+                   
+                   <div class="card-body" style="padding: 1.5rem; display: flex; flex-direction: column;">
+                     <h5 class="card-title produce-title" style="font-weight:800; color:#222; font-size:1.4rem; margin-bottom: 5px;">🥦 <%= catalog[i].harvest_produceName %></h5>
+                     <p style="color: #6a727a; font-weight: 500; font-size: 0.9rem; margin-bottom: 15px;" class="produce-supplier"><i class="fas fa-tractor"></i> <%= supplierName %></p>
+                     
+                     <p class="card-text" style="color: #555; font-size: 0.95rem; line-height: 1.5; flex-grow: 1;">
+                        <span style="display:inline-block; margin-bottom:5px;"><strong>Batch ID:</strong> <span class="produce-batch" style="font-family:monospace; background:rgba(0,0,0,0.05); padding:2px 6px; border-radius:4px;"><%= String(catalog[i].harvest_logid) %></span></span><br>
+                        <span style="display:inline-block; margin-bottom:5px;"><strong>Harvested:</strong> <span style="color:#2baf2b; font-weight:700;"><%= String(catalog[i].harvest_TimeStamp).substring(0,24) %></span></span>
+                     </p>
+                     
+                     <div class="d-flex" style="gap: 10px;">
+                       <a href="/app/scan/<%= catalog[i].supplierproduce %>" class="btn btn-success mt-2 flex-grow-1" style="border-radius: 12px; font-weight: bold; padding: 12px; font-size: 1.1rem; background: linear-gradient(45deg, #10B981, #20c997); border: none; box-shadow: 0 4px 15px rgba(16,185,129,0.3);">
+                         Trace 🔍
+                       </a>
+                       <button type="button" class="btn btn-dark mt-2" onclick="generateQR('<%= catalog[i].supplierproduce %>', '<%= catalog[i].harvest_produceName %>')" style="border-radius: 12px; font-weight: bold; padding: 12px; font-size: 1.1rem; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+                         <i class="fas fa-qrcode"></i> QR
+                       </button>
+                     </div>
+                   </div>
+                 </div>
+               </div>
+            <% } %>
+          <% } else { %>
+            <div class="col-12 text-center" style="padding: 100px 0;">
+              <h4 style="color:#888;">No produce actively swimming in the traceability ecosystem right now. Go login as a Farmer and log a crop!</h4>
+            </div>
+          <% } %>
         </div>
       </div>
-      <!-- END TRACE PRODUCE-->
+    </div>
+  </div>
+
+  <!-- QR Code Modal -->
+  <div class="modal fade" id="qrCodeModal" tabindex="-1" role="dialog" aria-labelledby="qrCodeModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content qr-modal-content">
+        <h4 id="qrModalTitle" style="font-weight: 800; color: #222;">Scan Produce</h4>
+        <p style="color: #666;">Scan this code with any smartphone camera to view the fully transparent, verified Web3 timeline.</p>
+        <div class="qr-canvas-container">
+            <canvas id="qrCanvas"></canvas>
+        </div>
+        <div>
+            <button type="button" class="btn btn-secondary mt-3" data-dismiss="modal" style="border-radius: 12px; font-weight: bold; padding: 10px 30px;">Close</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -64,73 +248,58 @@
   <script src="/js/scripts.min.js"></script>
   <script src="/js/main.min.js"></script>
   <script src="/js/custom.js"></script>
+  <!-- Client-Side QR Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+
   <script>
-    $('#search_form').submit(function(event) {
-      event.preventDefault();
-      //collect the form data using Id Selector what ever data you need to send to server
-      var data = {};
-      data.search_term = $('#search_term').val();
-      $.ajax({
-        url: '/app/traceproduce',
-        data: JSON.stringify(data),
-        processData: false,
-        type: 'POST',
-        contentType: 'application/json'
-      }).done(function(res) {
-        $('#search_result_title').html('<h5>Produce Search Results</h5>');
+    // Live Client-Side Filtering
+    document.addEventListener("DOMContentLoaded", function() {
+       const searchInput = document.getElementById("produceSearch");
+       const produceItems = document.querySelectorAll(".produce-item");
 
-        if (res.success) {
-          $('#error-group').hide();
-          $('#search_result_title_storage').html('<h6>Produce Storage Entries</h6>');
-          $('#search_result_title_harvest').html('<h6>Produce Harvest Results</h6>');
+       if(searchInput) {
+           searchInput.addEventListener("keyup", function() {
+               let filter = searchInput.value.toLowerCase();
 
-          $('#search_result_storage').css('display', 'block');
-          var produce_storage_data = JSON.parse(JSON.stringify(res.produce_storage_data));
-          var produceStorageContainer = $('#search_result_storage');
-          produceStorageContainer.innerHTML = '';
-          var produceStorageList = '';
-
-          for (var i = 0; i < produce_storage_data.length; i++) {
-            produceStorageList += '<li>' + '<span><b>storage_logid</b> - ' + produce_storage_data[i].storage_logid + '</span>' +
-              ' <span><b>harvest_logid</b> - ' + produce_storage_data[i].harvest_logid + '</span>' +
-              ' <span><b>market_storageTimeStamp</b> - ' + produce_storage_data[i].market_storageTimeStamp + '</span>' +
-              ' <span><b>supplierproduce</b> - ' + produce_storage_data[i].supplierproduce + '</span>' +
-              '</li><br>';
-          }
-          produceStorageContainer.html(produceStorageList);
-          //console.log('produceStorageList success...ajax' + produceStorageList);
-
-          $('#search_result_harvest').css('display', 'block');
-          var produce_harvest_data = JSON.parse(JSON.stringify(res.produce_harvest_data));
-          var produceHarvestContainer = $('#search_result_harvest');
-          produceHarvestContainer.innerHTML = '';
-          var produceHarvestList = '';
-
-          for (var i = 0; i < produce_harvest_data.length; i++) {
-            produceHarvestList += '<li> ' + '<span><b>harvest_logid</b> - ' + produce_harvest_data[i].harvest_logid + '</span>' +
-              ' <span><b>harvest_TimeStamp</b> - ' + produce_harvest_data[i].harvest_TimeStamp + '</span>' +
-              ' <span><b>supplierproduce</b> - ' + produce_harvest_data[i].supplierproduce + '</span>' +
-              '</li><br>';
-          }
-          produceHarvestContainer.html(produceHarvestList);
-          //console.log('produceHarvestList success...ajax' + produceHarvestList);
-
-        } else {
-          $('#error-group').css('display', 'block');
-          var errors = JSON.parse(JSON.stringify(res.errors));
-          var errorsContainer = $('#errors');
-          errorsContainer.innerHTML = '';
-          var errorsList = '';
-
-          for (var i = 0; i < errors.length; i++) {
-            errorsList += '<li>' + errors[i].msg + '</li>';
-          }
-          errorsContainer.html(errorsList);
-          console.log('error...ajax' + errorsList);
-        }
-      });
+               produceItems.forEach(item => {
+                   let title = item.querySelector(".produce-title").textContent.toLowerCase() || "";
+                   let batch = item.querySelector(".produce-batch").textContent.toLowerCase() || "";
+                   let supplier = item.querySelector(".produce-supplier").textContent.toLowerCase() || "";
+                   
+                   if (title.includes(filter) || batch.includes(filter) || supplier.includes(filter)) {
+                       item.style.display = "block";
+                   } else {
+                       item.style.display = "none";
+                   }
+               });
+           });
+       }
     });
-  </script>
-</body>
 
+    // Dynamic QR Generator
+    function generateQR(supplierproduceId, produceName) {
+        // Build the full absolute URL required for mobile scanning
+        const host = window.location.host;
+        const protocol = window.location.protocol;
+        const traceUrl = protocol + "//" + host + "/app/scan/" + supplierproduceId;
+        
+        // Update Modal UI
+        document.getElementById("qrModalTitle").innerText = "Scan " + produceName;
+        
+        // Generate QR on Canvas using QRious
+        var qr = new QRious({
+            element: document.getElementById('qrCanvas'),
+            value: traceUrl,
+            size: 250,
+            background: 'white',
+            foreground: '#1b8a34',
+            level: 'H'
+        });
+        
+        // Emulate Bootstrap modal targeting
+        $('#qrCodeModal').modal('show');
+    }
+  </script>
+
+</body>
 </html>

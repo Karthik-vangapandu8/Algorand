@@ -4,6 +4,7 @@ var _FoodprintHarvest = require('./foodprint_harvest');
 var _FoodprintQrcount = require('./foodprint_qrcount');
 var _FoodprintStorage = require('./foodprint_storage');
 var _FoodprintSubscription = require('./foodprint_subscription');
+var _FoodprintTransport = require('./foodprint_transport');
 var _FoodprintWeeklyview = require('./foodprint_weeklyview');
 var _MarketSubscription = require('./market_subscription');
 var _FoodprintProduce = require('./foodprint_produce');
@@ -22,6 +23,7 @@ function initModels(sequelize) {
   var FoodprintQrcount = _FoodprintQrcount(sequelize, DataTypes);
   var FoodprintStorage = _FoodprintStorage(sequelize, DataTypes);
   var FoodprintSubscription = _FoodprintSubscription(sequelize, DataTypes);
+  var FoodprintTransport = _FoodprintTransport(sequelize, DataTypes);
   var FoodprintWeeklyview = _FoodprintWeeklyview(sequelize, DataTypes);
   var MarketSubscription = _MarketSubscription(sequelize, DataTypes);
   var FoodprintProduce = _FoodprintProduce(sequelize, DataTypes);
@@ -39,6 +41,7 @@ function initModels(sequelize) {
     FoodprintHarvest,
     FoodprintQrcount,
     FoodprintStorage,
+    FoodprintTransport,
     FoodprintSubscription,
     FoodprintWeeklyview,
     MarketSubscription,

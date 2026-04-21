@@ -9,14 +9,18 @@ const uuidv4 = require('uuid/v4');
 
 var models = initModels(sequelise);
 
-//trace_produce
+//trace_produce catalog
 router.get(
   '/app/trace_produce',
-  require('connect-ensure-login').ensureLoggedIn({
-    redirectTo: '/app/auth/login',
-  }),
   function (req, res) {
-    res.render('trace_produce', { user: req.user, page_name: 'trace_produce' });
+    models.FoodprintHarvest.findAll({
+      order: [['pk', 'DESC']]
+    }).then(harvest_rows => {
+      res.render('trace_produce', { user: req.user, page_name: 'trace_produce', catalog: harvest_rows });
+    }).catch(err => {
+      console.log("Error pulling catalog: ", err);
+      res.render('trace_produce', { user: req.user, page_name: 'trace_produce', catalog: [] });
+    });
   }
 );
 

@@ -60,6 +60,7 @@ var app = express();
 var configRouter = require('./routes/config');
 var harvestRouter = require('./routes/harvest');
 var storageRouter = require('./routes/storage');
+var transportRouter = require('./routes/transport');
 var authRouter = require('./routes/auth');
 var blockchainRouter = require('./routes/blockchain');
 var dashboardsRouter = require('./routes/dashboards');
@@ -69,9 +70,6 @@ var testRouter = require('./routes/test');
 var searchRouter = require('./routes/search');
 var apiV1Router = require('./routes/api_v1');
 var produceRouter = require('./routes/produce');
-var buyerRouter = require('./routes/buyer');
-var sellerRouter = require('./routes/seller');
-var orderRouter = require('./routes/order');
 var emailRouter = require('./routes/email');
 
 // enable ssl redirect
@@ -149,11 +147,9 @@ app.use('/app/config', configRouter);
 app.use('/app/auth', authRouter);
 app.use('/app/harvest', harvestRouter);
 app.use('/app/storage', storageRouter);
+app.use('/app/transport', transportRouter);
 app.use('/app/produce', produceRouter);
 app.use('/app/dashboards', dashboardsRouter);
-app.use('/app/buyer', buyerRouter);
-app.use('/app/seller', sellerRouter);
-app.use('/app/order', orderRouter);
 app.use('/app/email', emailRouter);
 
 app.use('/', testRouter);
@@ -247,6 +243,7 @@ passport.deserializeUser(function (id, cb) {
 
 // catch 404 and forward to error handler
 app.use(function (req, res, next) {
+  console.error("404 Not Found triggered for URL:", req.originalUrl);
   next(createError(404));
 });
 

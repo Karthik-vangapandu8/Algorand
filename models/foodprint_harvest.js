@@ -129,6 +129,14 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.STRING(255),
         allowNull: true,
       },
+      harvest_batch_id: {
+        type: DataTypes.STRING(255),
+        allowNull: true,
+      },
+      expected_storage_conditions: {
+        type: DataTypes.STRING(255),
+        allowNull: true,
+      },
     },
     {
       sequelize,

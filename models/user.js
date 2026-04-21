@@ -28,7 +28,7 @@ module.exports = function (sequelize, DataTypes) {
       },
       phoneNumber: {
         type: DataTypes.STRING(255),
-        allowNull: false,
+        allowNull: true,
         unique: 'phoneNumber',
       },
       role: {
@@ -56,6 +56,15 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.STRING(255),
         allowNull: true,
       },
+      walletAddress: {
+        type: DataTypes.STRING(100),
+        allowNull: true,
+        unique: 'walletAddress',
+      },
+      nonce: {
+        type: DataTypes.STRING(255),
+        allowNull: true,
+      },
     },
     {
       sequelize,
@@ -79,6 +88,12 @@ module.exports = function (sequelize, DataTypes) {
           unique: true,
           using: 'BTREE',
           fields: [{ name: 'phoneNumber' }],
+        },
+        {
+          name: 'user_walletAddress',
+          unique: true,
+          using: 'BTREE',
+          fields: [{ name: 'walletAddress' }],
         },
       ],
     }

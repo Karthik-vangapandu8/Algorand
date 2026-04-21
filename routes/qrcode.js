@@ -20,41 +20,11 @@ const {
   uploadConnection,
   getUploadParams,
   resolveFilenames,
-} = require('../config/digitalocean/file-upload');
+} = require('../utils/mock-file-upload');
 
-const multerS3 = require('multer-s3');
-const multer = require('multer'); //middleware for handling multipart/form-data, which is primarily used for uploading files
-
-//Name of your DO bucket here
-const BucketName = process.env.DO_BUCKET_NAME;
-
-//upload header added to route
-const upload = multer({
-  storage: multerS3({
-    s3: uploadConnection,
-    bucket: BucketName,
-    acl: 'public-read',
-    metadata: function (req, file, cb) {
-      cb(null, { fieldName: file.fieldname });
-    },
-    key: function (req, file, cb) {
-      //Logic for file uploaded + access to req data
-      //console.log(file);
-      //mimetype split for ext - safe with image mimetypes (image/png, image/jpeg) not others
-      let extArray = file.mimetype.split('/');
-      let extension = extArray[extArray.length - 1];
-      cb(
-        null,
-        (
-          req.body.qrcode_company_name +
-          moment(new Date()).format('YYYY-MM-DD') +
-          '.' +
-          extension
-        ).toLowerCase()
-      );
-    },
-  }),
-});
+// multerS3 removed
+const multer = require('multer');
+const upload = multer({ dest: './static/images/qrcode_company_logo/' });
 
 //market checkin XmlHTTP request
 router.post(
@@ -198,71 +168,66 @@ router.get('/scan/:id', [sanitizeParam('id').escape().trim()], function (req, re
     'lastmodifieddatetime',
   ];
 
-  if (supplierProduceID.split('_')[0] === CUSTOM_ENUMS.TEST) {
-    // e.g. https://www.foodprintapp.com/app/scan/TEST_beetroot
-
-    testProvenance = true;
-    //return single latest entry for supplierproduce
-    /*var traceSqlFinal = traceSqlBase + 'ORDER BY logdatetime DESC LIMIT 1;'*/
-
-    weeklyViewQuery = {
-      attributes: baseAttributes,
-      where: {
-        supplierproduce: supplierProduceID,
-      },
-      order: [['logdatetime', 'DESC']],
-      limit: 1,
-    };
-  } else {
-    //return latest weekly entry using ozcf protocol
-    testProvenance = false;
-
-    weeklyViewQuery = {
-      attributes: baseAttributes,
-      where: {
-        [Op.and]: [
-          { supplierproduce: supplierProduceID },
-          {
-            logdatetime: {
-              [Op.lt]: Sequelize.literal(
-                '(date(curdate() - interval weekday(curdate()) day + interval 1 week))'
-              ),
-            },
-          },
-          {
-            logdatetime: {
-              [Op.gt]: Sequelize.literal('(date(curdate() - interval weekday(curdate()) day))'),
-            },
-          },
-        ],
-      },
-    };
-  }
+  weeklyViewQuery = {
+    attributes: baseAttributes,
+    where: {
+      supplierproduce: supplierProduceID,
+    },
+    order: [['logdatetime', 'DESC']],
+    limit: 1,
+  };
   // console.debug('Final provenance SQL query ' + traceSqlFinal);
   console.debug('Final provenance SQL query params ' + supplierProduceID);
 
   let provenance_data = '';
+  let transport_data = '';
+  let storage_data = '';
   models.FoodprintWeeklyview.findAll(weeklyViewQuery)
     .then(rows => {
-      if (typeof rows !== 'undefined' && rows.length) {
-        // TODO - Use sharp library to attempt to resize base64 and if error, set flag that image invalid
-        //  https://stackoverflow.com/questions/51010423/how-to-resize-base64-image-in-javascript
-
-        // convert your binary data to base64 format & then pass it to ejs
-        /*if (rows[0].harvest_photoHash === null) {
-          rows[0].harvest_photoHash = '';
-        } else {
-          rows[0].harvest_photoHash =
-            'data:image/png;base64,' +
-            Buffer.from(rows[0].harvest_photoHash, 'binary').toString('base64');
-        }*/
+      if (rows && rows.length > 0) {
+        return rows;
       }
+      console.log("No full weekly view found! Falling back to raw Harvest trace...");
+      return models.FoodprintHarvest.findAll({
+        attributes: [
+          'harvest_supplierShortcode', 'harvest_supplierName', 'harvest_farmerName',
+          'year_established', 'harvest_description_json', 'harvest_image_url',
+          'harvest_supplierAddress', 'harvest_produceName', 'harvest_TimeStamp',
+          'harvest_CaptureTime', 'harvest_Description', 'harvest_geolocation',
+          'supplierproduce', 'logdatetime', 'lastmodifieddatetime'
+        ],
+        where: { supplierproduce: supplierProduceID },
+        order: [['logdatetime', 'DESC']],
+        limit: 1,
+      });
+    })
+    .then(rows => {
       provenance_data = rows;
       console.log('Provenance scan successful');
+      // Fetch Transport Data
+      return models.FoodprintTransport.findAll({
+        where: { supplierproduce: supplierProduceID },
+        order: [['logdatetime', 'DESC']]
+      });
+    })
+    .then(t_rows => {
+      transport_data = t_rows;
+      console.log('Transport data fetch successful');
+      return models.FoodprintStorage.findAll({
+         where: { supplierproduce: supplierProduceID },
+         order: [['logdatetime', 'DESC']],
+         limit: 1
+      });
+    })
+    .then(s_rows => {
+       storage_data = s_rows;
+       console.log('Storage explicit fetch attached cleanly');
     })
     .catch(err => {
       //req.flash('error', err);
       provenance_data = '';
+      transport_data = '';
+      storage_data = '';
       console.error('error', err);
       console.error('Provenance scan error occured');
     })
@@ -324,6 +289,8 @@ router.get('/scan/:id', [sanitizeParam('id').escape().trim()], function (req, re
 
       res.render('scanresult', {
         data: provenance_data,
+        transport_data: transport_data,
+        storage_data: storage_data,
         user: req.user,
         showTracedOnBlockchain: boolTracedOnBlockchain,
         testRecord: testProvenance,

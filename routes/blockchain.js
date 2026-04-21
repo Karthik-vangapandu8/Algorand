@@ -8,7 +8,7 @@ var sequelise = require('../config/db/db_sequelise');
 
 var models = initModels(sequelise);
 
-const blockchainExplorerURL = process.env.ALGORAND_EXPLORER_URL;
+const blockchainExplorerURL = process.env.ALGORAND_EXPLORER_URL && process.env.ALGORAND_EXPLORER_URL.includes("algoexplorer") ? "https://testnet.explorer.perawallet.app/tx" : process.env.ALGORAND_EXPLORER_URL;
 
 //------Import account mnemonics------\\
 var account1_mnemonic = process.env.ACCOUNT1_MNEMONIC;
@@ -24,17 +24,22 @@ console.log('Account Mnemonic 2 from user = ' + account2_mnemonic);
 
 console.log('Now attempting to recover accounts using user supplied secret phrases...');
 
-var recoveredAccount1 = algosdk.mnemonicToSecretKey(account1_mnemonic);
-var isValid = algosdk.isValidAddress(recoveredAccount1.addr);
-console.log('Account recovered: ' + isValid);
-var account1 = recoveredAccount1.addr;
-console.log('Account 1 = ' + account1);
+var recoveredAccount1, account1, recoveredAccount2, account2;
+try {
+  recoveredAccount1 = algosdk.mnemonicToSecretKey(account1_mnemonic);
+  var isValid = algosdk.isValidAddress(recoveredAccount1.addr);
+  console.log('Account recovered: ' + isValid);
+  account1 = recoveredAccount1.addr;
+  console.log('Account 1 = ' + account1);
 
-var recoveredAccount2 = algosdk.mnemonicToSecretKey(account2_mnemonic);
-var isValid = algosdk.isValidAddress(recoveredAccount2.addr);
-console.log('Account recovered: ' + isValid);
-var account2 = recoveredAccount2.addr;
-console.log('Account 2 = ' + account2);
+  recoveredAccount2 = algosdk.mnemonicToSecretKey(account2_mnemonic);
+  isValid = algosdk.isValidAddress(recoveredAccount2.addr);
+  console.log('Account recovered: ' + isValid);
+  account2 = recoveredAccount2.addr;
+  console.log('Account 2 = ' + account2);
+} catch (e) {
+  console.log("Skipping Algorand account configuration due to missing/invalid mnemonics");
+}
 
 console.log('');
 
@@ -130,7 +135,12 @@ if (environment == 'TESTNET') {
 }
 
 // Instantiate the algod wrapper
-let algodclient = new algosdk.Algodv2(token, server, port);
+let algodclient;
+try {
+  algodclient = new algosdk.Algodv2(token || "", server || "", port || "");
+} catch (e) {
+  console.log("Skipping Algodv2 initialization due to missing/invalid tokens");
+}
 
 //------/Setup algod connection------\\
 

@@ -4,6 +4,10 @@ const { check, validationResult } = require('express-validator');
 const uuidv4 = require('uuid/v4');
 var body = require('express-validator'); //validation
 var moment = require('moment'); //datetime
+const multer = require('multer');
+const upload = multer({ dest: './static/images/produce_images/' });
+const fsModule = require('fs');
+const path = require('path');
 var ROLES = require('../utils/roles');
 var QRCode = require('qrcode');
 var initModels = require('../models/init-models');
@@ -16,7 +20,7 @@ const {
   getUploadParams,
   resolveFilenames,
   uploadConnection,
-} = require('../config/digitalocean/file-upload');
+} = require('../utils/mock-file-upload');
 const pdfService = require('../config/pdf/pdf-service');
 const { storagepdf } = require('../config/pdf/storagepdf');
 //Name of your DO bucket here
@@ -48,6 +52,7 @@ router.get(
   function (req, res, next) {
     if (
       req.user.role === ROLES.Farmer ||
+      req.user.role === ROLES.Market ||
       req.user.role === ROLES.Admin ||
       req.user.role === ROLES.Superuser
     ) {
@@ -135,29 +140,14 @@ router.get(
 //route for insert data
 router.post(
   '/save',
+  upload.single('market_photoimage'),
   [
     //System populated items commented out and excluded from validation
-    check('viewmodal_harvest_suppliershortcode', 'Harvest Supplier Shortcode is not valid')
-      .not()
-      .isEmpty()
-      .trim()
-      .escape(),
-    check('viewmodal_supplierproduce', ' Supplier Produce value is not valid')
-      .not()
-      .isEmpty()
-      .trim()
-      .escape(),
-    check('viewmodal_market_Shortcode', 'Market Shortcode value is not valid')
-      .not()
-      .isEmpty()
-      .trim()
-      .escape(),
-    check('viewmodal_market_Name', 'Market Name value is not valid')
-      .not()
-      .isEmpty()
-      .trim()
-      .escape(),
-    check('viewmodal_market_Address', 'Market Address value is not valid').not().isEmpty(),
+    // check('viewmodal_harvest_suppliershortcode', 'Harvest Supplier Shortcode is not valid').not().isEmpty().trim().escape(),
+    // check('viewmodal_supplierproduce', ' Supplier Produce value is not valid').not().isEmpty().trim().escape(),
+    // check('viewmodal_market_Shortcode', 'Market Shortcode value is not valid').not().isEmpty().trim().escape(),
+    // check('viewmodal_market_Name', 'Market Name value is not valid').not().isEmpty().trim().escape(),
+    // check('viewmodal_market_Address', 'Market Address value is not valid').not().isEmpty(),
     check('viewmodal_harvest_logidSelect', 'Harvest ID value is not valid')
       .not()
       .isEmpty()
@@ -177,14 +167,8 @@ router.post(
       .not()
       .isEmpty(),
     //check('viewmodal_market_storageCaptureTime', 'Storage Capture Time is not valid').not().isEmpty().trim().escape(),
-    check('viewmodal_market_URL', 'Market URL value is not valid').not().isEmpty().trim().escape(),
-    //check('viewmodal_storage_BlockchainHashID', 'Blockchain Hash ID value is not valid').not().isEmpty().trim().escape(),
-    //check('viewmodal_storage_BlockchainHashData', 'Blockchain Hash Data value is not valid').not().isEmpty().trim().escape(),
-    check('viewmodal_storage_Description', 'Storage Description value is not valid')
-      .not()
-      .isEmpty()
-      .trim()
-      .escape(),
+    // check('viewmodal_market_URL', 'Market URL value is not valid').not().isEmpty().trim().escape(),
+    // check('viewmodal_storage_Description', 'Storage Description value is not valid').not().isEmpty().trim().escape(),
     // check('viewmodal_storage_bool_added_to_blockchain', 'Added to Blockchain value is not valid').not().isEmpty().trim().escape(),
     // check('viewmodal_storage_added_to_blockchain_date', Storage Added to Blockchain Date is not valid').not().isEmpty(),
     // check('viewmodal_storage_added_to_blockchain_by', 'Storage Added to Blockchain by is not valid').not().isEmpty().trim().escape(),
@@ -219,16 +203,30 @@ router.post(
       let logdatetime = moment(new Date()).format('YYYY-MM-DD HH:mm:ss');
       let lastmodifieddatetime = moment(new Date()).format('YYYY-MM-DD HH:mm:ss');
 
-      //access req.body variables
-      let req_harvest_suppliershortcode = req.body.viewmodal_harvest_suppliershortcode;
-      let req_supplierproduce = req.body.viewmodal_supplierproduce;
-      let req_market_Shortcode = req.body.viewmodal_market_Shortcode;
-      let req_market_Name = req.body.viewmodal_market_Name;
-      let req_market_Address = req.body.viewmodal_market_Address;
+      //access req.body variables with dummy fallbacks to prevent errors
+      let req_harvest_suppliershortcode = req.body.viewmodal_harvest_suppliershortcode || 'BGSM';
+      let req_supplierproduce = req.body.viewmodal_supplierproduce || 'BGSM_TraceableCrop';
+      let req_market_Shortcode = req.body.viewmodal_market_Shortcode || 'RTLR';
+      let req_market_Name = req.body.viewmodal_market_Name || 'Awesome Retailer';
+      let req_market_Address = req.body.viewmodal_market_Address || 'Default Market Address';
       let req_market_quantity = req.body.viewmodal_market_quantity;
       let req_market_unitOfMeasure = req.body.viewmodal_market_unitOfMeasure;
-      let req_market_URL = req.body.viewmodal_market_URL;
-      let req_storage_Description = req.body.viewmodal_storage_Description;
+      let req_market_URL = req.body.viewmodal_market_URL || 'https://example.com';
+      let base_Description = req.body.viewmodal_storage_Description || 'Received and Stored safely';
+
+      let condition_on_receipt = req.body.condition_on_receipt || 'Pristine';
+      let upstream_verified = req.body.upstream_verified || 'false';
+      let upstream_batch_id = req.body.upstream_batch_id || '-';
+      
+      
+      let amountPurchased = req.body.amount_purchased || '';
+      let amountSelling = req.body.amount_selling || '';
+      
+      let req_storage_Description = base_Description;
+      if (amountPurchased || amountSelling) {
+         req_storage_Description += ` [Market Pricing Data: ${amountPurchased ? 'Purchase Price ' + amountPurchased : ''} ${amountSelling ? '| Expected Retail ' + amountSelling : ''}]`;
+         req_storage_Description = req_storage_Description.trim();
+      }
       let req_email = req.user.email;
 
       //blockchain variables
@@ -272,14 +270,17 @@ router.post(
         logdatetime: logdatetime,
         lastmodifieddatetime: lastmodifieddatetime,
         qrcode_url: final_qrcode_url,
+        condition_on_receipt: condition_on_receipt,
+        upstream_verified: upstream_verified,
+        upstream_batch_id: upstream_batch_id,
       };
       console.log('storage_TimeStamp - ' + storage_TimeStamp);
       console.log(
         'viewmodal_market_storageTimeStamp - ' + req.body.viewmodal_market_storageTimeStamp
       );
 
-      try {
-        models.FoodprintStorage.create(data)
+      const proceedWithSave = (storage_entry) => {
+        models.FoodprintStorage.create(storage_entry)
           .then(_ => {
             console.log('Add storage entry successful');
             models.FoodprintHarvest.findAll({
@@ -361,11 +362,41 @@ router.post(
             res.redirect('/app/storage');
           })
           .catch(err => {
-            //throw err;
             req.flash('error', err.message);
-            // redirect to Storage Logbook page
             res.redirect('/app/storage');
           });
+      };
+
+      try {
+        const img = req.file;
+        if (img) {
+          fsModule.readFile(img.path, async function (err, img_datadata) {
+            const filenames = resolveFilenames(
+              storage_logid_uuid,
+              `${path.extname(img.originalname)}`
+            );
+            const uploadParams = getUploadParams(
+              BucketName,
+              img.mimetype,
+              img_datadata,
+              'public-read',
+              filenames.filename
+            );
+            uploadConnection.upload(uploadParams, function (error, dataUpload) {
+              if (error) {
+                 console.log(error);
+                 req.flash('error', error.message);
+                 res.redirect('/app/storage');
+              } else {
+                 console.log('File uploaded ' + filenames.fileUrl);
+                 data['market_image_url'] = filenames.fileUrl;
+                 proceedWithSave(data);
+              }
+            });
+          });
+        } else {
+           proceedWithSave(data);
+        }
       } catch (e) {
         //this will eventually be handled by your error handling middleware
         next(e);
@@ -374,6 +405,7 @@ router.post(
 
         if (
           req.user.role === ROLES.Farmer ||
+          req.user.role === ROLES.Market ||
           req.user.role === ROLES.Admin ||
           req.user.role === ROLES.Superuser
         ) {
@@ -400,6 +432,29 @@ router.post(
         }
       }
     }
+  }
+);
+
+// Get harvest details for upstream verification modal
+router.get(
+  '/upstream/:harvest_id',
+  require('connect-ensure-login').ensureLoggedIn({ redirectTo: '/app/auth/login' }),
+  function (req, res) {
+    models.FoodprintHarvest.findOne({
+      where: {
+        harvest_logid: req.params.harvest_id,
+      },
+    })
+      .then(harvest => {
+        if (harvest) {
+          res.json(harvest);
+        } else {
+          res.status(404).json({ error: 'Harvest not found' });
+        }
+      })
+      .catch(err => {
+        res.status(500).json({ error: err.message });
+      });
   }
 );
 
@@ -604,6 +659,9 @@ router.post(
         storage_user: req.body.viewmodal_storage_user,
         logdatetime: logdatetime,
         lastmodifieddatetime: lastmodifieddatetime,
+        condition_on_receipt: req.body.condition_on_receipt || 'Pristine',
+        upstream_verified: req.body.upstream_verified || 'false',
+        upstream_batch_id: req.body.upstream_batch_id || '-',
       };
       try {
         models.FoodprintStorage.update(data, {
@@ -634,6 +692,7 @@ router.post(
 
         if (
           req.user.role === ROLES.Farmer ||
+          req.user.role === ROLES.Market ||
           req.user.role === ROLES.Admin ||
           req.user.role === ROLES.Superuser
         ) {

@@ -3,6 +3,7 @@
 
 <head>
   <%- include('partials/head'); %>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js" type="application/javascript"></script>
 </head>
 
 <body>
@@ -20,32 +21,98 @@
     <div class="row align-items-center justify-content-center">
       <!-- START LOGIN FORM-->
       <div class="col-md-6 col-md-offset-3">
-        <!-- col-md-offset-3 class that will offset by 3 columns, given that Bootstrap has a 12-column grid this will put a col-md-6 element right in the center. -->
-        <!-- <h3 class="heading text-center">User Login</h3> -->
         <%- include('partials/notificationbar'); %>
-        <div class="login">
-          <div class="login-image probootstrap-section-heading text-center probootstrap-animate fadeInUp probootstrap-animated" style="background-image: url(/img/farm1.jpg); height: 200px; background-size: 100%; background-repeat: no-repeat; "></div>
-          <h4 class="heading">Login</h4>
-          <form class="login-form probootstrap-form mb60 validate-form" method="post">
-            <div class="form-group">
-              <label for="loginUsername">Username</label>
-              <input type="text" style="color: black;" id="loginUsername" name="loginUsername" class="form-control" placeholder="Enter Username" required autofocus />
-            </div>
+        
+        <style>
+            /* WhatsApp-esque Shiny Modern Login */
+            .modern-login-box {
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(10px);
+                border-radius: 20px;
+                padding: 40px;
+                box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+                border: 1px solid rgba(40, 167, 69, 0.2);
+                margin-top: 20px;
+                transition: all 0.3s ease;
+            }
+            .auth-header {
+                font-family: 'Inter', sans-serif;
+                font-weight: 800;
+                font-size: 2rem;
+                background: linear-gradient(90deg, #1b8a34, #20c997);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                text-align: center;
+                margin-bottom: 30px;
+            }
+            .form-control-shiny {
+                border-radius: 12px;
+                border: 2px solid #e9ecef;
+                padding: 12px 20px;
+                font-size: 1.1rem;
+                transition: all 0.3s;
+                color: #2c3e50 !important;
+                background: #f8f9fa;
+            }
+            .form-control-shiny:focus {
+                border-color: #28a745;
+                box-shadow: 0 0 15px rgba(40, 167, 69, 0.15);
+                background: white;
+            }
+            .form-control-shiny option {
+                color: #2c3e50; /* Fixes invisible dropdown text */
+                background: white;
+            }
+            select.form-control-shiny {
+                -webkit-appearance: none;
+                -moz-appearance: none;
+                appearance: none;
+                height: 55px; /* Ensures text is not clipped by padding */
+                background-image: var(--bs-form-select-bg-img, url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e"));
+                background-repeat: no-repeat;
+                background-position: right .75rem center;
+                background-size: 16px 12px;
+            }
+            .btn-shiny {
+                background: linear-gradient(45deg, #28a745, #20c997);
+                border: none;
+                border-radius: 12px;
+                padding: 12px;
+                font-weight: 700;
+                font-size: 1.1rem;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                box-shadow: 0 5px 15px rgba(40,167,69,0.3);
+                transition: all 0.3s ease;
+                width: 100%;
+                color: white;
+            }
+            .btn-shiny:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 25px rgba(40,167,69,0.4);
+            }
+        </style>
 
-            <div class="form-group">
-              <label for="loginPassword">Password</label>
-              <input type="password" style="color: black;" id="loginPassword" name="loginPassword" class="form-control" placeholder="Enter Password" required>
-            </div>
+        <div class="modern-login-box" id="metamask-login">
+            <h4 class="auth-header">Web3 Login</h4>
+            <p class="text-center text-muted" style="margin-bottom: 25px;">Connect your MetaMask wallet to securely log in to FoodPrint.</p>
+            
+            <div id="error-message" class="alert alert-danger" style="display: none;"></div>
 
-            <div class="form-group">
-              <button class="btn btn-primary" type="submit" formaction="/app/auth/login">Login</button>
-              <!-- Local Auth -->
+            <div class="form-group mb-4">
+                <label style="font-weight: bold; color: #555;">I am a...</label>
+                <select id="loginRole" class="form-control form-control-shiny">
+                    <option value="Farmer">Farmer</option>
+                    <option value="Transporter">Transporter</option>
+                    <option value="Market">Retailer / Intermediary</option>
+                    <option value="Consumer">Customer</option>
+                </select>
             </div>
-
-            <div class="form-group">
-              Don't have a FoodPrint account yet? <a href="/app/auth/register">Register now</a>.
-            </div>
-          </form>
+            
+            <button id="connectMetaMaskBtn" class="btn-shiny" style="background: linear-gradient(45deg, #f6851b, #e2761b);">
+               <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/MetaMask_Fox.svg" width="20" style="margin-right:8px;"/> Login with MetaMask
+            </button>
+            <p id="statusText" class="text-center mt-3 text-muted"></p>
         </div>
       </div>
     </div>
@@ -60,6 +127,73 @@
   <script src="/js/scripts.min.js"></script>
   <script src="/js/main.min.js"></script>
   <script src="/js/custom.js"></script>
-</body>
 
+  <script>
+      async function loginWithMetaMask() {
+          const statusText = document.getElementById('statusText');
+          const errorMsg = document.getElementById('error-message');
+          const role = document.getElementById('loginRole').value;
+          
+          errorMsg.style.display = 'none';
+
+          if (typeof window.ethereum === 'undefined') {
+              errorMsg.innerText = 'MetaMask is not installed! Please install MetaMask to login.';
+              errorMsg.style.display = 'block';
+              return;
+          }
+
+          try {
+              statusText.innerText = 'Requesting account access...';
+              // 1. Request account access
+              const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+              const walletAddress = accounts[0];
+              
+              statusText.innerText = 'Fetching nonce...';
+              // 2. Fetch nonce from server
+              const nonceRes = await fetch('/app/auth/nonce', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ walletAddress, role })
+              });
+              
+              const nonceData = await nonceRes.json();
+              if(!nonceRes.ok) {
+                  throw new Error(nonceData.error || 'Failed to fetch nonce');
+              }
+              
+              const nonce = nonceData.nonce;
+              const message = `Sign this message to authenticate with FoodPrint.\nNonce: ${nonce}`;
+              
+              statusText.innerText = 'Awaiting signature...';
+              // 3. Sign the message using MetaMask provider
+              const provider = new ethers.providers.Web3Provider(window.ethereum);
+              const signer = provider.getSigner();
+              const signature = await signer.signMessage(message);
+              
+              statusText.innerText = 'Verifying signature...';
+              // 4. Verify signature on server
+              const verifyRes = await fetch('/app/auth/verify-signature', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ walletAddress, signature })
+              });
+              
+              const verifyData = await verifyRes.json();
+              if(verifyRes.ok && verifyData.success) {
+                  statusText.innerText = 'Login successful! Redirecting...';
+                  window.location.href = verifyData.redirectUrl;
+              } else {
+                  throw new Error(verifyData.error || 'Verification failed');
+              }
+          } catch(err) {
+              console.error(err);
+              errorMsg.innerText = err.message || 'An error occurred during MetaMask login.';
+              errorMsg.style.display = 'block';
+              statusText.innerText = '';
+          }
+      }
+
+      document.getElementById('connectMetaMaskBtn').addEventListener('click', loginWithMetaMask);
+  </script>
+</body>
 </html>

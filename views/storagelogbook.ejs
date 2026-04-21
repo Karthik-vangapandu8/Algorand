@@ -69,13 +69,15 @@
             </td>
             <td style="width: 10%;">
               <div class="btn-group-sm" role="group">
-                <a onclick="ShowStorageModal(this, 'view', 'View Storage Entry','viewCSS')" class="btn btn-xs btn-info view" id="<%= (" storage_view_ " + data[i].storage_logid) %>" data-harvest_logid="<%= data[i].harvest_logid%>" data-harvest_suppliershortcode="<%=data[i].harvest_supplierShortcode%>" data-supplierproduce="<%=data[i].supplierproduce%>" data-storage_logid="<%=data[i].storage_logid%>" data-market_shortcode="<%=data[i].market_Shortcode%>" data-market_name="<%=data[i].market_Name%>" data-market_address="<%=data[i].market_Address%>" data-market_quantity="<%=data[i].market_quantity%>" data-market_unitofmeasure="<%=data[i].market_unitOfMeasure%>" data-market_storagetimestamp="<%=data[i].market_storageTimeStamp%>" data-market_storagecapturetime="<%=data[i].market_storageCaptureTime%>" data-market_url="<%=data[i].market_URL%>" data-storage_blockchainhashid="<%=data[i].storage_BlockchainHashID%>" data-storage_blockchainhashdata="<%=data[i].storage_BlockchainHashData%>" data-storage_description="<%=data[i].storage_Description%>" data-storage_bool_added_to_blockchain="<%=data[i].storage_bool_added_to_blockchain%>" data-storage_added_to_blockchain_date="<%=data[i].storage_added_to_blockchain_date%>" data-storage_added_to_blockchain_by="<%=data[i].storage_added_to_blockchain_by%>" data-storage_blockchain_uuid="<%=data[i].storage_blockchain_uuid%>" data-storage_user="<%=data[i].storage_user%>" data-logdatetime="<%=data[i].logdatetime%>" data-lastmodifieddatetime="<%=data[i].lastmodifieddatetime%>" data-qrcode_img="<%= qrcodes[i]%>" title="View"><i class="far fa-eye"></i></a>
+                <a onclick="ShowStorageModal(this, 'view', 'View Storage Entry','viewCSS')" class="btn btn-xs btn-info view" id="<%= (" storage_view_ " + data[i].storage_logid) %>" data-harvest_logid="<%= data[i].harvest_logid%>" data-harvest_suppliershortcode="<%=data[i].harvest_supplierShortcode%>" data-supplierproduce="<%=data[i].supplierproduce%>" data-storage_logid="<%=data[i].storage_logid%>" data-market_shortcode="<%=data[i].market_Shortcode%>" data-market_name="<%=data[i].market_Name%>" data-market_address="<%=data[i].market_Address%>" data-market_quantity="<%=data[i].market_quantity%>" data-market_unitofmeasure="<%=data[i].market_unitOfMeasure%>" data-market_storagetimestamp="<%=data[i].market_storageTimeStamp%>" data-market_storagecapturetime="<%=data[i].market_storageCaptureTime%>" data-market_url="<%=data[i].market_URL%>" data-storage_blockchainhashid="<%=data[i].storage_BlockchainHashID%>" data-storage_blockchainhashdata="<%=data[i].storage_BlockchainHashData%>" data-storage_description="<%=data[i].storage_Description%>" data-condition_on_receipt="<%=data[i].condition_on_receipt%>" data-upstream_verified="<%=data[i].upstream_verified%>" data-upstream_batch_id="<%=data[i].upstream_batch_id%>" data-storage_bool_added_to_blockchain="<%=data[i].storage_bool_added_to_blockchain%>" data-storage_added_to_blockchain_date="<%=data[i].storage_added_to_blockchain_date%>" data-storage_added_to_blockchain_by="<%=data[i].storage_added_to_blockchain_by%>" data-storage_blockchain_uuid="<%=data[i].storage_blockchain_uuid%>" data-storage_user="<%=data[i].storage_user%>" data-logdatetime="<%=data[i].logdatetime%>" data-lastmodifieddatetime="<%=data[i].lastmodifieddatetime%>" data-qrcode_img="<%= qrcodes[i]%>" title="View"><i class="far fa-eye"></i></a>
 
 
-                <a onclick="ShowStorageModal(this, 'update', 'Edit Harvest Entry','editCSS')" class="btn btn-xs btn-info edit" style="background-color: rgb(0, 160, 246);" id="<%= (" storage_edit_ " + data[i].storage_logid) %>" data-harvest_logid="<%= data[i].harvest_logid%>" data-harvest_suppliershortcode="<%=data[i].harvest_supplierShortcode%>" data-supplierproduce="<%=data[i].supplierproduce%>" data-storage_logid="<%=data[i].storage_logid%>" data-market_shortcode="<%=data[i].market_Shortcode%>" data-market_name="<%=data[i].market_Name%>" data-market_address="<%=data[i].market_Address%>" data-market_quantity="<%=data[i].market_quantity%>" data-market_unitofmeasure="<%=data[i].market_unitOfMeasure%>" data-market_storagetimestamp="<%=data[i].market_storageTimeStamp%>" data-market_storagecapturetime="<%=data[i].market_storageCaptureTime%>" data-market_url="<%=data[i].market_URL%>" data-storage_blockchainhashid="<%=data[i].storage_BlockchainHashID%>" data-storage_blockchainhashdata="<%=data[i].storage_BlockchainHashData%>" data-storage_description="<%=data[i].storage_Description%>" data-storage_bool_added_to_blockchain="<%=data[i].storage_bool_added_to_blockchain%>" data-storage_added_to_blockchain_date="<%=data[i].storage_added_to_blockchain_date%>" data-storage_added_to_blockchain_by="<%=data[i].storage_added_to_blockchain_by%>" data-storage_blockchain_uuid="<%=data[i].storage_blockchain_uuid%>" data-storage_user="<%=data[i].storage_user%>" data-logdatetime="<%=data[i].logdatetime%>" data-lastmodifieddatetime="<%=data[i].lastmodifieddatetime%>" title="Edit"> <i class="far fa-edit"></i></a>
+                <a onclick="ShowStorageModal(this, 'update', 'Edit Harvest Entry','editCSS')" class="btn btn-xs btn-info edit" style="background-color: rgb(0, 160, 246);" id="<%= (" storage_edit_ " + data[i].storage_logid) %>" data-harvest_logid="<%= data[i].harvest_logid%>" data-harvest_suppliershortcode="<%=data[i].harvest_supplierShortcode%>" data-supplierproduce="<%=data[i].supplierproduce%>" data-storage_logid="<%=data[i].storage_logid%>" data-market_shortcode="<%=data[i].market_Shortcode%>" data-market_name="<%=data[i].market_Name%>" data-market_address="<%=data[i].market_Address%>" data-market_quantity="<%=data[i].market_quantity%>" data-market_unitofmeasure="<%=data[i].market_unitOfMeasure%>" data-market_storagetimestamp="<%=data[i].market_storageTimeStamp%>" data-market_storagecapturetime="<%=data[i].market_storageCaptureTime%>" data-market_url="<%=data[i].market_URL%>" data-storage_blockchainhashid="<%=data[i].storage_BlockchainHashID%>" data-storage_blockchainhashdata="<%=data[i].storage_BlockchainHashData%>" data-storage_description="<%=data[i].storage_Description%>" data-condition_on_receipt="<%=data[i].condition_on_receipt%>" data-upstream_verified="<%=data[i].upstream_verified%>" data-upstream_batch_id="<%=data[i].upstream_batch_id%>" data-storage_bool_added_to_blockchain="<%=data[i].storage_bool_added_to_blockchain%>" data-storage_added_to_blockchain_date="<%=data[i].storage_added_to_blockchain_date%>" data-storage_added_to_blockchain_by="<%=data[i].storage_added_to_blockchain_by%>" data-storage_blockchain_uuid="<%=data[i].storage_blockchain_uuid%>" data-storage_user="<%=data[i].storage_user%>" data-logdatetime="<%=data[i].logdatetime%>" data-lastmodifieddatetime="<%=data[i].lastmodifieddatetime%>" title="Edit"> <i class="far fa-edit"></i></a>
 
-                <a onclick="ShowStorageModal(this, 'delete', 'Delete Harvest Entry','deleteCSS')" class="btn btn-xs btn-danger delete" id="<%= (" storage_delete_ " + data[i].storage_logid) %>" data-harvest_logid="<%= data[i].harvest_logid%>" data-harvest_suppliershortcode="<%=data[i].harvest_supplierShortcode%>" data-supplierproduce="<%=data[i].supplierproduce%>" data-storage_logid="<%=data[i].storage_logid%>" data-market_shortcode="<%=data[i].market_Shortcode%>" data-market_name="<%=data[i].market_Name%>" data-market_address="<%=data[i].market_Address%>" data-market_quantity="<%=data[i].market_quantity%>" data-market_unitofmeasure="<%=data[i].market_unitOfMeasure%>" data-market_storagetimestamp="<%=data[i].market_storageTimeStamp%>" data-market_storagecapturetime="<%=data[i].market_storageCaptureTime%>" data-market_url="<%=data[i].market_URL%>" data-storage_blockchainhashid="<%=data[i].storage_BlockchainHashID%>" data-storage_blockchainhashdata="<%=data[i].storage_BlockchainHashData%>" data-storage_description="<%=data[i].storage_Description%>" data-storage_bool_added_to_blockchain="<%=data[i].storage_bool_added_to_blockchain%>" data-storage_added_to_blockchain_date="<%=data[i].storage_added_to_blockchain_date%>" data-storage_added_to_blockchain_by="<%=data[i].storage_added_to_blockchain_by%>" data-storage_blockchain_uuid="<%=data[i].storage_blockchain_uuid%>" data-storage_user="<%=data[i].storage_user%>" data-logdatetime="<%=data[i].logdatetime%>" data-lastmodifieddatetime="<%=data[i].lastmodifieddatetime%>" title="Delete">
+                <a onclick="ShowStorageModal(this, 'delete', 'Delete Harvest Entry','deleteCSS')" class="btn btn-xs btn-danger delete" id="<%= (" storage_delete_ " + data[i].storage_logid) %>" data-harvest_logid="<%= data[i].harvest_logid%>" data-harvest_suppliershortcode="<%=data[i].harvest_supplierShortcode%>" data-supplierproduce="<%=data[i].supplierproduce%>" data-storage_logid="<%=data[i].storage_logid%>" data-market_shortcode="<%=data[i].market_Shortcode%>" data-market_name="<%=data[i].market_Name%>" data-market_address="<%=data[i].market_Address%>" data-market_quantity="<%=data[i].market_quantity%>" data-market_unitofmeasure="<%=data[i].market_unitOfMeasure%>" data-market_storagetimestamp="<%=data[i].market_storageTimeStamp%>" data-market_storagecapturetime="<%=data[i].market_storageCaptureTime%>" data-market_url="<%=data[i].market_URL%>" data-storage_blockchainhashid="<%=data[i].storage_BlockchainHashID%>" data-storage_blockchainhashdata="<%=data[i].storage_BlockchainHashData%>" data-storage_description="<%=data[i].storage_Description%>" data-condition_on_receipt="<%=data[i].condition_on_receipt%>" data-upstream_verified="<%=data[i].upstream_verified%>" data-upstream_batch_id="<%=data[i].upstream_batch_id%>" data-storage_bool_added_to_blockchain="<%=data[i].storage_bool_added_to_blockchain%>" data-storage_added_to_blockchain_date="<%=data[i].storage_added_to_blockchain_date%>" data-storage_added_to_blockchain_by="<%=data[i].storage_added_to_blockchain_by%>" data-storage_blockchain_uuid="<%=data[i].storage_blockchain_uuid%>" data-storage_user="<%=data[i].storage_user%>" data-logdatetime="<%=data[i].logdatetime%>" data-lastmodifieddatetime="<%=data[i].lastmodifieddatetime%>" title="Delete">
                   <i class="far fa-trash-alt"></i></a>
+                  
+                <a onclick="VerifyOrigin('<%=data[i].harvest_logid%>')" class="btn btn-xs btn-warning verify" title="Verify Origin"><i class="fas fa-check-circle"></i> Verify Origin</a>
               </div>
             </td>
 
@@ -88,7 +90,7 @@
                   View on Blockchain</a>
                 <%}else{ %>
                 <a onclick="addToBlockchain(this)" class="btn btn-xs btn-success blockchain addStorageToBlockchainBtn" style="padding-right: 22px;
-                      padding-left: 20px; width: 100%;" id="<%= (" storage_add_blockchain_ " + data[i].storage_logid) %>" data-harvest_logid="<%= data[i].harvest_logid%>" data-harvest_suppliershortcode="<%=data[i].harvest_supplierShortcode%>" data-supplierproduce="<%=data[i].supplierproduce%>" data-storage_logid="<%=data[i].storage_logid%>" data-market_shortcode="<%=data[i].market_Shortcode%>" data-market_name="<%=data[i].market_Name%>" data-market_address="<%=data[i].market_Address%>" data-market_quantity="<%=data[i].market_quantity%>" data-market_unitofmeasure="<%=data[i].market_unitOfMeasure%>" data-market_storagetimestamp="<%=data[i].market_storageTimeStamp%>" data-market_storagecapturetime="<%=data[i].market_storageCaptureTime%>" data-market_url="<%=data[i].market_URL%>" data-storage_blockchainhashid="<%=data[i].storage_BlockchainHashID%>" data-storage_blockchainhashdata="<%=data[i].storage_BlockchainHashData%>" data-storage_description="<%=data[i].storage_Description%>" data-storage_bool_added_to_blockchain="<%=data[i].storage_bool_added_to_blockchain%>" data-storage_added_to_blockchain_date="<%=data[i].storage_added_to_blockchain_date%>" data-storage_added_to_blockchain_by="<%=data[i].storage_added_to_blockchain_by%>" data-storage_blockchain_uuid="<%=data[i].storage_blockchain_uuid%>" data-storage_user="<%=data[i].storage_user%>" data-logdatetime="<%=data[i].logdatetime%>" data-lastmodifieddatetime="<%=data[i].lastmodifieddatetime%>">
+                      padding-left: 20px; width: 100%;" id="<%= (" storage_add_blockchain_ " + data[i].storage_logid) %>" data-harvest_logid="<%= data[i].harvest_logid%>" data-harvest_suppliershortcode="<%=data[i].harvest_supplierShortcode%>" data-supplierproduce="<%=data[i].supplierproduce%>" data-storage_logid="<%=data[i].storage_logid%>" data-market_shortcode="<%=data[i].market_Shortcode%>" data-market_name="<%=data[i].market_Name%>" data-market_address="<%=data[i].market_Address%>" data-market_quantity="<%=data[i].market_quantity%>" data-market_unitofmeasure="<%=data[i].market_unitOfMeasure%>" data-market_storagetimestamp="<%=data[i].market_storageTimeStamp%>" data-market_storagecapturetime="<%=data[i].market_storageCaptureTime%>" data-market_url="<%=data[i].market_URL%>" data-storage_blockchainhashid="<%=data[i].storage_BlockchainHashID%>" data-storage_blockchainhashdata="<%=data[i].storage_BlockchainHashData%>" data-storage_description="<%=data[i].storage_Description%>" data-condition_on_receipt="<%=data[i].condition_on_receipt%>" data-upstream_verified="<%=data[i].upstream_verified%>" data-upstream_batch_id="<%=data[i].upstream_batch_id%>" data-storage_bool_added_to_blockchain="<%=data[i].storage_bool_added_to_blockchain%>" data-storage_added_to_blockchain_date="<%=data[i].storage_added_to_blockchain_date%>" data-storage_added_to_blockchain_by="<%=data[i].storage_added_to_blockchain_by%>" data-storage_blockchain_uuid="<%=data[i].storage_blockchain_uuid%>" data-storage_user="<%=data[i].storage_user%>" data-logdatetime="<%=data[i].logdatetime%>" data-lastmodifieddatetime="<%=data[i].lastmodifieddatetime%>">
                   Add to Blockchain</a>
                 <% } %>
                 <!--<button type="button" class="btn btn-primary disabled">Disabled Primary</button> -->
@@ -108,7 +110,7 @@
   <!-- END TABLE-->
 
   <!-- Modal View Storage-->
-  <form id="storageModalForm" action="/app/storage/save" method="post">
+  <form id="storageModalForm" action="/app/storage/save" method="post" enctype="multipart/form-data">
     <div class="modal fade" id="storageViewModal" tabindex="-1" role="dialog" aria-labelledby="storageModalLabel" aria-hidden="true">
       <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -135,7 +137,7 @@
                   </select>
                 </div>
 
-                <div class="form-group">
+                <div class="form-group" style="display:none;">
                   <label for="viewmodal_harvest_suppliershortcode">Supplier Shortcode</label>
                   <select class="form-control" name="viewmodal_harvest_suppliershortcode" id="viewmodal_harvest_suppliershortcode">
                     <option value="" selected disabled>Choose Supplier...</option>
@@ -149,72 +151,24 @@
                   </select>
                 </div>
 
-                <div class="form-group">
+                <div class="form-group" style="display:none;">
                   <label for="viewmodal_supplierproduce">Supplier Produce</label>
-                  <select class="form-control" name="viewmodal_supplierproduce" id="viewmodal_supplierproduce">
-                    <option value="" selected disabled>Choose Supplier Produce...</option>
-                    <option>BGSM_Bergamot</option>
-                    <option>BGSM_Lemon</option>
-                    <option>BGSM_Mor</option>
-                    <option>BGSM_Oranges</option>
-                    <option>EKLN_Cauliflower</option>
-                    <option>EKLN_Eggs</option>
-                    <option>EKLN_Granadilla</option>
-                    <option>EKLN_Limes</option>
-                    <option>EKLN_Sorrel</option>
-                    <option>OZCF_Beetroot</option>
-                    <option>OZCF_Chard</option>
-                    <option>OZCF_Herbs</option>
-                    <option>OZCF_Leeks</option>
-                    <option>OZCF_Lettuce</option>
-                    <option>OZCF_Radish</option>
-                    <option>PEDI_Cabbage</option>
-                    <option>PEDI_Carrots</option>
-                    <option>PEDI_Onion</option>
-                    <option>PEDI_Turnips</option>
-                    <option>PEDI_Spinach</option>
-                    <option>QCGF_Basil</option>
-                    <option>QCGF_Beetroot</option>
-                    <option>QCGF_CayennePepper</option>
-                    <option>QCGF_Leeks</option>
-                    <option>QCGF_PakChoi</option>
-                    <option>QCGF_Parsley</option>
-                    <option>QCGF_Radish</option>
-                    <option>TEST_Beetroot</option>
-                    <option>WMNP_BabyMarrow</option>
-                    <option>WMNP_Basil</option>
-                    <option>WMNP_Cucumber</option>
-                    <option>WMNP_Fennel</option>
-                    <option>WMNP_GreenBeans</option>
-                    <option>WMNP_Radish</option>
-                  </select>
+                  <input type="hidden" class="form-control" name="viewmodal_supplierproduce" id="viewmodal_supplierproduce" />
                 </div>
 
-                <div class="form-group">
+                <div class="form-group" style="display:none;">
                   <label for="viewmodal_market_Shortcode">Market Shortcode</label>
-                  <select class="form-control" name="viewmodal_market_Shortcode" id="viewmodal_market_Shortcode">
-                    <option value="" selected disabled>Choose Market Shortcode...</option>
-                    <option>OZCFM</option>
-                    <option>OBM</option>
-                  </select>
+                  <input type="hidden" class="form-control" name="viewmodal_market_Shortcode" id="viewmodal_market_Shortcode" />
                 </div>
 
-                <div class="form-group">
+                <div class="form-group" style="display:none;">
                   <label for="viewmodal_market_Name">Market Name</label>
-                  <select class="form-control" name="viewmodal_market_Name" id="viewmodal_market_Name">
-                    <option value="" selected disabled>Choose Market Name...</option>
-                    <option value="2">Oranjezicht City Farm Market</option>
-                    <option value="1">Neighbourgoods Market - The Old Biscuit Mill</option>
-                  </select>
+                  <input type="hidden" class="form-control" name="viewmodal_market_Name" id="viewmodal_market_Name" />
                 </div>
 
-                <div class="form-group">
+                <div class="form-group" style="display:none;">
                   <label for="viewmodal_market_Address">Market Address</label>
-                  <select class="form-control" name="viewmodal_market_Address" id="viewmodal_market_Address">
-                    <option value="" selected disabled>Choose Market Address...</option>
-                    <option value="1">OBM - 375 Albert Rd, Woodstock, Cape Town, 7915</option>
-                    <option value="2">OZCFM - Granger Bay Blvd, Victoria & Alfred Waterfront, Cape Town, 8051</option>
-                  </select>
+                  <input type="hidden" class="form-control" name="viewmodal_market_Address" id="viewmodal_market_Address" />
                 </div>
 
                 <div class="form-group">
@@ -249,6 +203,11 @@
                 </div>
 
                 <div class="form-group">
+                  <label for="market_photoimage">Upload Retail/Handover Photo (Optional)</label>
+                  <input type="file" name="market_photoimage" class="form-control" id="market_photoimage" accept="image/*">
+                </div>
+
+                <div class="form-group" style="display:none;">
                   <label for="viewmodal_market_URL">Market URL</label>
                   <input type="text" name="viewmodal_market_URL" class="form-control" id="viewmodal_market_URL" placeholder="Market URL">
                 </div>
@@ -263,7 +222,7 @@
                   <input type="text" name="viewmodal_storage_BlockchainHashData" class="form-control" id="viewmodal_storage_BlockchainHashData" placeholder="Blockchain Hash Data">
                 </div>
 
-                <div class="form-group">
+                <div class="form-group" style="display:none;">
                   <label for="viewmodal_storage_Description">Description of Produce Storage/Handover</label>
                   <input type="text" name="viewmodal_storage_Description" class="form-control" id="viewmodal_storage_Description" placeholder="Storage Description">
                 </div>
@@ -324,6 +283,35 @@
                   <img name="qrcode_img" src="" class="qrcode_img" id="qrcode_img" alt="QR Code Image">
                 </div>
 
+                <div class="form-group" id="retailer_pricing_div" style="margin-top:20px; padding-top: 15px; border-top: 1px dotted #ccc;">
+                  <label for="amount_purchased" style="font-weight:bold;">Purchase Price (from Farmer)</label>
+                  <input type="text" name="amount_purchased" class="form-control" id="amount_purchased" placeholder="e.g. $10.00 / kg">
+                </div>
+
+                <div class="form-group" style="padding-bottom: 15px; border-bottom: 1px dotted #ccc; margin-bottom:20px;">
+                  <label for="amount_selling" style="font-weight:bold;">Expected Retail Selling Price</label>
+                  <input type="text" name="amount_selling" class="form-control" id="amount_selling" placeholder="e.g. $14.99 / kg">
+                </div>
+
+                <div class="form-group">
+                  <label for="upstream_batch_id" style="font-weight:bold;">Harvest Batch / Crate Tag</label>
+                  <input type="text" name="upstream_batch_id" class="form-control" id="upstream_batch_id" placeholder="Crate/Batch Identifier">
+                </div>
+
+                <div class="form-group">
+                  <label for="condition_on_receipt" style="font-weight:bold;">Condition on Receipt</label>
+                  <select class="form-control" name="condition_on_receipt" id="condition_on_receipt">
+                    <option value="Pristine" selected>Pristine</option>
+                    <option value="Bruised">Bruised</option>
+                    <option value="Spoiling">Spoiling</option>
+                  </select>
+                </div>
+
+                <div class="form-check" style="margin-bottom: 20px;">
+                  <input type="checkbox" class="form-check-input" id="upstream_verified" name="upstream_verified" value="true">
+                  <label class="form-check-label" for="upstream_verified" style="font-weight:bold; color:green;">I have verified the upstream Harvest data</label>
+                </div>
+
                 <div class="form-check" id="storageCheckDiv">
                   <input type="checkbox" class="form-check-input" id="storageCheck" required>
                   <label class="form-check-label" for="storageCheck">I confirm the above storage entry is correct</label>
@@ -343,6 +331,27 @@
     </div>
   </form>
   <!-- End Modal View Storage-->
+
+  <!-- Modal Verify Origin -->
+  <div class="modal fade" id="verifyOriginModal" tabindex="-1" role="dialog" aria-labelledby="verifyOriginLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header" style="background: #28a745; color: white;">
+          <h5 class="modal-title" id="verifyOriginLabel">Upstream Verification</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="color: white;">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body" id="verifyOriginContent">
+          Loading...
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- End Modal Verify Origin -->
 
   <!-- start footer -->
   <%- include('partials/footer'); %>
@@ -440,6 +449,9 @@
           $(storageAddBlockchainBtnId).removeClass("spinner-spinner-border-sm");
           $(storageAddBlockchainBtnId).html('Added to Blockchain...');
           console.log("updateStorageAddBlockchainBtn updated for Storage " + storageLogid);
+          // Alert the user with the shiny new blockchain hash before reloading the table
+          alert("✅ Storage entry successfully locked on the Algorand Testnet!\n\nTransaction Hash: " + res.transactionId);
+          window.location.reload();
         } else {
           // remove spinner from button
           $(storageAddBlockchainBtnId).removeClass("spinner-border");
@@ -495,6 +507,9 @@
       var storage_BlockchainHashID = $(obj_identifier).data('storage_blockchainhashid');
       var storage_BlockchainHashData = $(obj_identifier).data('storage_blockchainhashdata');
       var storage_Description = $(obj_identifier).data('storage_description');
+      var condition_on_receipt = $(obj_identifier).data('condition_on_receipt');
+      var upstream_verified = $(obj_identifier).data('upstream_verified');
+      var upstream_batch_id = $(obj_identifier).data('upstream_batch_id');
       var storage_bool_added_to_blockchain = $(obj_identifier).data('storage_bool_added_to_blockchain');
       var storage_added_to_blockchain_date = $(obj_identifier).data('storage_added_to_blockchain_date');
       var storage_added_to_blockchain_by = $(obj_identifier).data('storage_added_to_blockchain_by');
@@ -556,6 +571,13 @@
       $('#viewmodal_storage_BlockchainHashID').val(storage_BlockchainHashID);
       $('#viewmodal_storage_BlockchainHashData').val(storage_BlockchainHashData);
       $('#viewmodal_storage_Description').val(storage_Description);
+      $('#condition_on_receipt').val(condition_on_receipt);
+      $('#upstream_batch_id').val(upstream_batch_id);
+      if(upstream_verified === 'true' || upstream_verified === true) {
+         $('#upstream_verified').prop('checked', true);
+      } else {
+         $('#upstream_verified').prop('checked', false);
+      }
       $('#viewmodal_storage_bool_added_to_blockchain').val(storage_bool_added_to_blockchain);
       $('#viewmodal_storage_added_to_blockchain_date').val(storage_added_to_blockchain_date);
       $('#viewmodal_storage_added_to_blockchain_by').val(storage_added_to_blockchain_by);
@@ -572,7 +594,7 @@
 
       if (action === 'add') {
         $("#modalBodyContainer :input").attr("disabled", false);
-        $("#modalBodyContainer :input").attr("required", true);
+        $("#modalBodyContainer :input:visible").attr("required", true);
 
         //System populated:
         //viewmodal_storage_BlockchainHashIDDiv, viewmodal_storage_BlockchainHashDataDiv,
@@ -743,6 +765,29 @@
       $('#modalBodyContainer').removeAttr('class'); //if already exists remove it
       $('#modalBodyContainer').addClass(contentClassID);
       $('#storageViewModal').modal('show');
+    }
+
+    function VerifyOrigin(harvest_logid) {
+      $('#verifyOriginContent').html('Loading...');
+      $('#verifyOriginModal').modal('show');
+      $.get('/app/storage/upstream/' + harvest_logid, function(data) {
+        if(data) {
+          let html = `
+            <p><strong>Farmer Name:</strong> ${data.harvest_farmerName || 'N/A'}</p>
+            <p><strong>Produce:</strong> ${data.harvest_produceName || 'N/A'}</p>
+            <p><strong>Quantity:</strong> ${data.harvest_quantity || 'N/A'} ${data.harvest_unitOfMeasure || ''}</p>
+            <p><strong>Expected Storage Conditions:</strong> ${data.expected_storage_conditions || 'None specified'}</p>
+            <p><strong>Harvest Batch ID:</strong> ${data.harvest_batch_id || 'N/A'}</p>
+            <p><strong>Harvest Datetime:</strong> ${data.harvest_TimeStamp || 'N/A'}</p>
+            <p><strong>Description:</strong> ${data.harvest_Description || 'N/A'}</p>
+          `;
+          $('#verifyOriginContent').html(html);
+        } else {
+          $('#verifyOriginContent').html('<div class="alert alert-danger">Harvest data not found!</div>');
+        }
+      }).fail(function() {
+        $('#verifyOriginContent').html('<div class="alert alert-danger">Failed to fetch upstream data.</div>');
+      });
     }
   </script>
 </body>

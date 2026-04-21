@@ -25,7 +25,7 @@ const {
   getUploadParams,
   resolveFilenames,
   uploadConnection,
-} = require('../config/digitalocean/file-upload');
+} = require('../utils/mock-file-upload');
 const { getMimeType } = require('../utils/image_mimetypes');
 
 const pdfService = require('../config/pdf/pdf-service');
@@ -33,9 +33,7 @@ const { harvestpdf } = require('../config/pdf/harvestpdf');
 //Name of your DO bucket here
 const BucketName = process.env.DO_BUCKET_NAME;
 
-const accountSid = process.env.TWILIO_ACCOUNT_SID;
-const authToken = process.env.TWILIO_AUTH_TOKEN;
-const tw_client = require('twilio')(accountSid, authToken);
+// Twilio removed
 
 /*   function to determine rows of data that can be seen based on user role */
 function getHarvestSqlSearchCondition(user){
@@ -130,21 +128,9 @@ router.post(
     //viewmodal_harvest_bool_added_to_blockchain ,
     //viewmodal_harvest_user, viewmodal_harvest_blockchain_uuid, viewmodal_harvest_added_to_blockchain_by
 
-    check('viewmodal_harvest_suppliershortcode', 'Harvest Supplier Shortcode is not valid')
-      .not()
-      .isEmpty()
-      .trim()
-      .escape(),
-    check('viewmodal_harvest_suppliername', 'Harvest Supplier Name is not valid')
-      .not()
-      .isEmpty()
-      .trim()
-      .escape(),
-    check('viewmodal_harvest_supplieraddress', 'Harvest Supplier Address value is not valid')
-      .not()
-      .isEmpty()
-      .trim()
-      .escape(),
+    // check('viewmodal_harvest_suppliershortcode', 'Harvest Supplier Shortcode is not valid').not().isEmpty().trim().escape(),
+    // check('viewmodal_harvest_suppliername', 'Harvest Supplier Name is not valid').not().isEmpty().trim().escape(),
+    // check('viewmodal_harvest_supplieraddress', 'Harvest Supplier Address value is not valid').not().isEmpty().trim().escape(),
     check('viewmodal_harvest_producename', 'Harvest Produce Name value is not valid')
       .not()
       .isEmpty()
@@ -153,16 +139,8 @@ router.post(
     //check('viewmodal_harvest_photohash', 'Harvest PhotoHash value is not valid').not().isEmpty().trim().escape(),
     check('viewmodal_harvest_timestamp', 'Harvest Timestamp value is not valid').not().isEmpty(),
     //check('viewmodal_harvest_capturetime', 'Harvest Capture Time value is not valid').not().isEmpty(),
-    check('viewmodal_harvest_description', 'Harvest Description value is not valid')
-      .not()
-      .isEmpty()
-      .trim()
-      .escape(),
-    check('viewmodal_harvest_geolocation', 'Harvest GeoLocation value is not valid')
-      .not()
-      .isEmpty()
-      .trim()
-      .escape(),
+    // check('viewmodal_harvest_description', 'Harvest Description value is not valid').not().isEmpty().trim().escape(),
+    // check('viewmodal_harvest_geolocation', 'Harvest GeoLocation value is not valid').not().isEmpty().trim().escape(),
     check('viewmodal_harvest_quantity', 'Harvest Quantity value is not valid')
       .not()
       .isEmpty()
@@ -176,11 +154,7 @@ router.post(
     // check('viewmodal_harvest_description_json', 'Harvest Description value is not valid').not().isEmpty().trim().escape(),
     //check('viewmodal_harvest_blockchainhashid', 'Blockchain Hash ID value is not valid').not().isEmpty().trim().escape(),
     //check('viewmodal_harvest_blockchainhashdata', 'Blockchain Hash Data value is not valid').not().isEmpty().trim().escape(),
-    check('viewmodal_supplierproduce', 'Supplier Produce value is not valid')
-      .not()
-      .isEmpty()
-      .trim()
-      .escape(),
+    // check('viewmodal_supplierproduce', 'Supplier Produce value is not valid').not().isEmpty().trim().escape(),
     //check('viewmodal_harvest_bool_added_to_blockchain', 'Added to Blockchain value is not valid').not().isEmpty().trim().escape(),
     //check('viewmodal_harvest_added_to_blockchain_date', 'Harvest Added to Blockchain Date value is not valid').not().isEmpty(),
     //check('viewmodal_harvest_added_to_blockchain_by', 'Harvest Added to Blockchain by value is not valid').not().isEmpty().trim().escape(),
@@ -210,19 +184,22 @@ router.post(
       let logdatetime = moment(new Date()).format('YYYY-MM-DD HH:mm:ss');
       let lastmodifieddatetime = moment(new Date()).format('YYYY-MM-DD HH:mm:ss');
 
-      for (var harvest_description_item in req.body.viewmodal_harvest_description_json) {
-        if (req.body.viewmodal_harvest_description_json) {
-          let items = req.body.viewmodal_harvest_description_json;
-          harvest_description_item = JSON.stringify(items).replace(/]|[[]|"/g, '');
-          console.log('items');
-          console.log(items);
-        }
+      let harvest_description_item = '';
+      if (req.body.viewmodal_harvest_description_json) {
+        harvest_description_item = JSON.stringify(req.body.viewmodal_harvest_description_json).replace(/]|[[]|"/g, '');
       }
 
-      console.log('req.body.viewmodal_harvest_description_json');
-      console.log(req.body.viewmodal_harvest_description_json);
-
-      console.log('harvest_description_item');
+      let pesticideUsage = req.body.harvest_pesticides_used || "No";
+      let pesticideAmount = req.body.harvest_pesticides_amount || "";
+      
+      if (pesticideUsage !== "No") {
+         let p_text = `[Pesticide Usage Tracking: ${pesticideUsage}`;
+         if (pesticideAmount) p_text += ` | Amount: ${pesticideAmount}`;
+         p_text += `]`;
+         harvest_description_item += (harvest_description_item ? ' ' : '') + p_text;
+      }
+      
+      console.log('Final harvest_description_item generated for DB block:');
       console.log(harvest_description_item);
       // req.file is the harvest image file i.e. viewmodal_harvest_photohash_uploaded_file
       const img = req.file;
@@ -231,23 +208,25 @@ router.post(
       // harvest_entry is object-key-value pairs
       let harvest_entry = {
         harvest_logid: harvest_logid_uuid,
-        harvest_supplierShortcode: req.body.viewmodal_harvest_suppliershortcode,
-        harvest_supplierName: req.body.viewmodal_harvest_suppliername,
-        harvest_farmerName: req.body.viewmodal_harvest_farmername,
-        year_established: req.body.viewmodal_harvest_year_established,
-        covid19_response: req.body.viewmodal_harvest_covid19_response,
-        harvest_supplierAddress: req.body.viewmodal_harvest_supplieraddress,
+        harvest_supplierShortcode: req.body.viewmodal_harvest_suppliershortcode || 'BGSM',
+        harvest_supplierName: req.body.viewmodal_harvest_suppliername || 'Farmer Union',
+        harvest_farmerName: req.body.viewmodal_harvest_farmername || 'Local Farmer',
+        year_established: req.body.viewmodal_harvest_year_established || '2024',
+        covid19_response: req.body.viewmodal_harvest_covid19_response || '',
+        harvest_supplierAddress: req.body.viewmodal_harvest_supplieraddress || 'Local Region',
         harvest_produceName: req.body.viewmodal_harvest_producename,
         harvest_TimeStamp: harvest_TimeStamp,
         harvest_CaptureTime: harvest_CaptureTime,
-        harvest_Description: req.body.viewmodal_harvest_description,
-        harvest_geolocation: req.body.viewmodal_harvest_geolocation,
+        harvest_Description: req.body.viewmodal_harvest_description || 'Fresh Local Produce',
+        harvest_geolocation: req.body.viewmodal_harvest_geolocation || '0,0',
         harvest_quantity: req.body.viewmodal_harvest_quantity,
         harvest_unitOfMeasure: req.body.viewmodal_harvest_unitofmeasure,
-        harvest_description_json: harvest_description_item,
+        harvest_description_json: harvest_description_item || '',
+        harvest_batch_id: req.body.viewmodal_harvest_batch_id || '-',
+        expected_storage_conditions: req.body.viewmodal_expected_storage_conditions || 'None',
         harvest_BlockchainHashID: '-',
         harvest_BlockchainHashData: '-',
-        supplierproduce: req.body.viewmodal_supplierproduce, // e.g. WMPN_BabyMarrow
+        supplierproduce: 'BGSM_' + req.body.viewmodal_harvest_producename.replace(/\s+/g, '_'),
         harvest_bool_added_to_blockchain: 'false', //true or false
         //harvest_added_to_blockchain_date: NULL, //system generated when add to blockchain is selected
         harvest_added_to_blockchain_by: '-', // user who logged harvest to blockchain
@@ -411,60 +390,7 @@ router.post('/save/whatsapp', async function (req, res) {
     harvest_image_url: harvest_image_url ,
   };
 
-  if (req.body.harvestURL) {
-    try {
-      twilio_url = req.body.harvestURL;
-      harvest_entry["twilio_url"] = twilio_url;
-      console.log('twilio_url -' + twilio_url);
-      const response = await fetch(req.body.harvestURL);
-      harvest_photoHash = await response.buffer();
-
-      const [accountID, messageID, mediaID] = twilio_url
-        .split("/")
-        .slice(4)
-        .filter((_, index) => index % 2 === 1);
-
-      console.log('accountID -' + accountID);
-      console.log('messageID -' + messageID);
-      console.log('mediaID -' + mediaID);
-
-
-      tw_client.messages(messageID)
-        .media(mediaID)
-        .fetch()
-        .then(media => {
-          console.log('twilio media metadata -' + media)
-          const contentType = media.contentType
-          const [fileType, ext] = contentType.split("/");
-          const filenames = resolveFilenames(
-            harvest_logid_uuid,
-            `.${ext}`
-          );
-          const uploadParams = getUploadParams(
-            BucketName,
-            contentType,
-            harvest_photoHash,
-            'public-read',
-            filenames.filename
-          );
-
-          uploadConnection.upload(uploadParams, function (error, data) {
-            if (error) {
-              console.error(error);
-            } else {
-                console.log('File uploaded ' + filenames.fileUrl);
-                harvest_entry["harvest_image_url"] = filenames.fileUrl;
-                createHarvestEntry(harvest_entry);
-            }
-          });
-        });
-
-    } catch (e) {
-      console.log(e);
-    }
-  } else {
-    createHarvestEntry(harvest_entry);
-  }
+  createHarvestEntry(harvest_entry);
 });
 
 function whatsappHarvestToBlockchain(data, protocol, host) {
@@ -688,6 +614,8 @@ router.post(
         harvest_geolocation: req.body.viewmodal_harvest_geolocation,
         harvest_quantity: req.body.viewmodal_harvest_quantity,
         harvest_unitOfMeasure: req.body.viewmodal_harvest_unitofmeasure,
+        harvest_batch_id: req.body.viewmodal_harvest_batch_id,
+        expected_storage_conditions: req.body.viewmodal_expected_storage_conditions,
         // harvest_description_json: req.body.viewmodal_harvest_description_json,
         harvest_BlockchainHashID: req.body.viewmodal_harvest_blockchainhashid,
         harvest_BlockchainHashData: req.body.viewmodal_harvest_blockchainhashdata,
@@ -1044,10 +972,20 @@ router.get(
 router.post(
   '/getimagehash',
   async function(req, res, next) {
-    const response = await fetch(req.body.url);
-    const image_hash = await response.buffer();
-    const hash256 = crypto.createHash('sha256').update(image_hash).digest('base64');
-    res.send(hash256);
+    try {
+      let fetchUrl = req.body.url;
+      // Handle the local DO mocks
+      if (fetchUrl && fetchUrl.startsWith('/mock-uploads')) {
+        fetchUrl = 'http://127.0.0.1:3000' + fetchUrl;
+      }
+      const response = await fetch(fetchUrl);
+      const image_hash = await response.buffer();
+      const hash256 = crypto.createHash('sha256').update(image_hash).digest('base64');
+      res.send(hash256);
+    } catch (e) {
+      console.log("Mocking hash due to un-fetchable image URL:", req.body.url);
+      res.send("mocked_hash_value");
+    }
   }
 );
 

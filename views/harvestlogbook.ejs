@@ -15,14 +15,230 @@
   </header>
   <!-- END: header -->
 
+  <!-- SHINY UI INJECTIONS -->
+  <style>
+    /* Modern Shiny Styling */
+    body {
+        background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%) !important;
+        font-family: 'Inter', 'Roboto', sans-serif;
+    }
+
+    .harvestlogbook {
+        background: rgba(255, 255, 255, 0.9) !important;
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255,255,255,0.5);
+        margin-top: 30px;
+    }
+
+    .title-global {
+        background: linear-gradient(90deg, #1b8a34, #20c997);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 900;
+        font-size: 2.8rem;
+        animation: fadeInDown 0.8s ease;
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseSoftly {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.02); }
+        100% { transform: scale(1); }
+    }
+
+    @keyframes floatElement {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-6px); }
+        100% { transform: translateY(0px); }
+    }
+
+    .btn-primary {
+        background: linear-gradient(45deg, #28a745, #20c997) !important;
+        border: none !important;
+        border-radius: 50px !important;
+        padding: 12px 28px !important;
+        font-weight: 700 !important;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        letter-spacing: 0.5px;
+        box-shadow: 0 4px 15px rgba(40,167,69,0.3) !important;
+        transition: all 0.3s ease !important;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-3px) !important;
+        box-shadow: 0 8px 25px rgba(40,167,69,0.5) !important;
+    }
+
+    .farming-quote-container {
+        text-align: center;
+        margin: 20px 0 30px 0;
+        padding: 20px;
+        background: linear-gradient(135deg, rgba(40, 167, 69, 0.05) 0%, rgba(32, 201, 151, 0.05) 100%);
+        border-left: 6px solid #28a745;
+        border-radius: 12px;
+        animation: floatElement 6s ease-in-out infinite;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .farming-quote-container::before {
+        content: '"';
+        position: absolute;
+        top: -10px;
+        left: 10px;
+        font-size: 80px;
+        color: rgba(40, 167, 69, 0.1);
+        font-family: Georgia, serif;
+    }
+
+    .farming-quote {
+        font-size: 1.3rem;
+        font-style: italic;
+        color: #2c3e50;
+        margin: 0;
+        font-weight: 500;
+        transition: opacity 0.5s ease;
+    }
+
+    .table-container {
+        animation: fadeInDown 1s ease 0.2s both;
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        margin-top: 25px;
+        border: 1px solid #eee;
+    }
+
+    .table thead th {
+        background-color: #f8f9fa;
+        color: #2c3e50;
+        border-bottom: 3px solid #28a745;
+        font-weight: 800;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+    }
+
+    .table tbody tr {
+        transition: all 0.2s ease;
+    }
+
+    .table tbody tr:hover {
+        background-color: rgba(40,167,69,0.06);
+        transform: scale(1.005);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        z-index: 10;
+        position: relative;
+    }
+
+    /* Modal Polish */
+    .modal-content {
+        border-radius: 20px;
+        border: none;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.2) !important;
+        overflow: hidden;
+    }
+
+    .modal-header {
+        background: linear-gradient(45deg, #1b8a34, #20c997);
+        color: white;
+        border-bottom: none;
+    }
+
+    .modal-header .close {
+        color: white;
+        opacity: 0.8;
+        text-shadow: none;
+    }
+    .modal-header .close:hover {
+        opacity: 1;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        border: 1px solid #ced4da;
+        padding: 10px 15px;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: #28a745;
+        box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+    }
+
+    /* Voice Feature Styles */
+    .btn-voice {
+        background: radial-gradient(circle, #f39c12, #e67e22);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 45px;
+        height: 45px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-left: 10px;
+        box-shadow: 0 4px 10px rgba(230, 126, 34, 0.4);
+        transition: all 0.3s ease;
+        flex-shrink: 0;
+    }
+    .btn-voice:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 15px rgba(230, 126, 34, 0.6);
+        color: white;
+    }
+    .btn-voice i {
+        font-size: 1.2rem;
+    }
+    .voice-pulse {
+        animation: pulseRecording 1s infinite alternate;
+        background: radial-gradient(circle, #e74c3c, #c0392b);
+        box-shadow: 0 0 15px rgba(231, 76, 60, 0.8);
+    }
+    @keyframes pulseRecording {
+        from { transform: scale(1); box-shadow: 0 0 10px rgba(231, 76, 60, 0.6); }
+        to { transform: scale(1.15); box-shadow: 0 0 25px rgba(231, 76, 60, 1); }
+    }
+    .input-wrapper-voice {
+        display: flex;
+        align-items: center;
+    }
+  </style>
+
   <!-- START TABLE-->
   <div class="container harvestlogbook" style="width: 100%;">
-    <div class="title col-12 title-global-container">
-      <h3 class="title-global">Harvest Logbook</h3>
+    <div class="row align-items-center" style="margin-bottom: 10px;">
+      <div class="col-md-9 title col-12 title-global-container">
+        <h3 class="title-global" data-i18n="harvest_logbook">Harvest Logbook</h3>
+      </div>
+      <div class="col-md-3 form-group">
+        <select id="languageSelector" class="form-control" style="border: 2px solid #28a745; box-shadow: 0px 4px 6px rgba(0,0,0,0.1);">
+          <option value="en">English (English)</option>
+          <option value="te">తెలుగు (Telugu)</option>
+          <option value="hi">हिंदी (Hindi)</option>
+        </select>
+      </div>
     </div>
-    <div class="buttons">
-      <a class="btn btn-primary btn-sm" onclick="ShowModal(this, 'add', 'Add Harvest Entry','addCSS')">Add New Harvest Entry</a>
-      <a class="btn btn-primary btn-sm" href="/app/harvest/pdf" target="_blank">View My Harvest Record (PDF)</a>
+
+    <!-- DYNAMIC FARMING QUOTE CONTAINER -->
+    <div class="farming-quote-container">
+      <p class="farming-quote" id="dynamicQuote">"Agriculture is our wisest pursuit, because it will in the end contribute most to real wealth, good morals, and happiness."</p>
+    </div>
+
+    <div class="buttons" style="display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 25px;">
+      <a class="btn btn-primary btn-sm" onclick="ShowModal(this, 'add', 'Add Harvest Entry','addCSS')" data-i18n="add_new_harvest">Add New Harvest Entry</a>
+      <a class="btn btn-primary btn-sm" href="/app/harvest/pdf" target="_blank" data-i18n="view_pdf">View My Harvest Record (PDF)</a>
       <% if (user.role == "Admin" || user.role == "Superuser") { %>
       <a class="btn btn-primary btn-sm" href="/app/harvest/pdf/all" target="_blank">View All Harvest Records (PDF)</a>
       <% } %>
@@ -68,13 +284,13 @@
             </td>
             <td style="width: 10%;">
               <div class="btn-group-sm" role="group">
-                <a onclick="ShowModal(this, 'view', 'View Harvest Entry','viewCSS')" class="btn btn-xs btn-info view" id="<%= (" harvest_view_ " + data[i].harvest_logid) %>" data-harvest_logid="<%= data[i].harvest_logid%>" data-harvest_suppliershortcode="<%=data[i].harvest_supplierShortcode%>" data-harvest_suppliername="<%=data[i].harvest_supplierName%>" data-harvest_farmername="<%=data[i].harvest_farmerName%>" data-harvest_supplieraddress="<%=data[i].harvest_supplierAddress%>" data-harvest_producename="<%=data[i].harvest_produceName%>" data-harvest_photohash="<%=data[i].harvest_image_url%>" data-harvest_timestamp="<%=data[i].harvest_TimeStamp%>" data-harvest_capturetime="<%=data[i].harvest_CaptureTime%>" data-harvest_description="<%=data[i].harvest_Description%>" data-harvest_geolocation="<%=data[i].harvest_geolocation%>" data-harvest_quantity="<%=data[i].harvest_quantity%>" data-harvest_unitofmeasure="<%=data[i].harvest_unitOfMeasure%>" data-harvest_description_json="<%=data[i].harvest_description_json%>" data-harvest_blockchainhashid="<%=data[i].harvest_BlockchainHashID%>" data-harvest_blockchainhashdata="<%=data[i].harvest_BlockchainHashData%>" data-supplierproduce="<%=data[i].supplierproduce%>" data-harvest_bool_added_to_blockchain="<%=data[i].harvest_bool_added_to_blockchain%>" data-harvest_added_to_blockchain_date="<%=data[i].harvest_added_to_blockchain_date%>" data-harvest_added_to_blockchain_by="<%=data[i].harvest_added_to_blockchain_by%>" data-harvest_blockchain_uuid="<%=data[i].harvest_blockchain_uuid%>" data-harvest_user="<%=data[i].harvest_user%>" data-year_established="<%=data[i].year_established%>" data-covid19_response="<%=data[i].covid19_response%>" data-logdatetime="<%=data[i].logdatetime%>" data-lastmodifieddatetime="<%=data[i].lastmodifieddatetime%>" title="View">
+                <a onclick="ShowModal(this, 'view', 'View Harvest Entry','viewCSS')" class="btn btn-xs btn-info view" id="<%= (" harvest_view_ " + data[i].harvest_logid) %>" data-harvest_logid="<%= data[i].harvest_logid%>" data-harvest_suppliershortcode="<%=data[i].harvest_supplierShortcode%>" data-harvest_suppliername="<%=data[i].harvest_supplierName%>" data-harvest_farmername="<%=data[i].harvest_farmerName%>" data-harvest_supplieraddress="<%=data[i].harvest_supplierAddress%>" data-harvest_producename="<%=data[i].harvest_produceName%>" data-harvest_photohash="<%=data[i].harvest_image_url%>" data-harvest_timestamp="<%=data[i].harvest_TimeStamp%>" data-harvest_capturetime="<%=data[i].harvest_CaptureTime%>" data-harvest_description="<%=data[i].harvest_Description%>" data-harvest_geolocation="<%=data[i].harvest_geolocation%>" data-harvest_quantity="<%=data[i].harvest_quantity%>" data-harvest_unitofmeasure="<%=data[i].harvest_unitOfMeasure%>" data-harvest_description_json="<%=data[i].harvest_description_json%>" data-harvest_batch_id="<%=data[i].harvest_batch_id%>" data-expected_storage_conditions="<%=data[i].expected_storage_conditions%>" data-harvest_blockchainhashid="<%=data[i].harvest_BlockchainHashID%>" data-harvest_blockchainhashdata="<%=data[i].harvest_BlockchainHashData%>" data-supplierproduce="<%=data[i].supplierproduce%>" data-harvest_bool_added_to_blockchain="<%=data[i].harvest_bool_added_to_blockchain%>" data-harvest_added_to_blockchain_date="<%=data[i].harvest_added_to_blockchain_date%>" data-harvest_added_to_blockchain_by="<%=data[i].harvest_added_to_blockchain_by%>" data-harvest_blockchain_uuid="<%=data[i].harvest_blockchain_uuid%>" data-harvest_user="<%=data[i].harvest_user%>" data-year_established="<%=data[i].year_established%>" data-covid19_response="<%=data[i].covid19_response%>" data-logdatetime="<%=data[i].logdatetime%>" data-lastmodifieddatetime="<%=data[i].lastmodifieddatetime%>" title="View">
                   <i class="far fa-eye"></i></a>
 
-                <a onclick="ShowModal(this, 'update', 'Edit Harvest Entry','editCSS')" class="btn btn-xs btn-info edit" style="background-color: rgb(0, 160, 246);" id="<%= (" harvest_edit_ " + data[i].harvest_logid) %>" data-harvest_logid="<%= data[i].harvest_logid%>" data-harvest_suppliershortcode="<%=data[i].harvest_supplierShortcode%>" data-harvest_suppliername="<%=data[i].harvest_supplierName%>" data-harvest_farmername="<%=data[i].harvest_farmerName%>" data-harvest_supplieraddress="<%=data[i].harvest_supplierAddress%>" data-harvest_producename="<%=data[i].harvest_produceName%>" data-harvest_photohash="<%=data[i].harvest_image_url%>" data-harvest_timestamp="<%=data[i].harvest_TimeStamp%>" data-harvest_capturetime="<%=data[i].harvest_CaptureTime%>" data-harvest_description="<%=data[i].harvest_Description%>" data-harvest_geolocation="<%=data[i].harvest_geolocation%>" data-harvest_quantity="<%=data[i].harvest_quantity%>" data-harvest_unitofmeasure="<%=data[i].harvest_unitOfMeasure%>" data-harvest_description_json="<%=data[i].harvest_description_json%>" data-harvest_blockchainhashid="<%=data[i].harvest_BlockchainHashID%>" data-harvest_blockchainhashdata="<%=data[i].harvest_BlockchainHashData%>" data-supplierproduce="<%=data[i].supplierproduce%>" data-harvest_bool_added_to_blockchain="<%=data[i].harvest_bool_added_to_blockchain%>" data-harvest_added_to_blockchain_date="<%=data[i].harvest_added_to_blockchain_date%>" data-harvest_added_to_blockchain_by="<%=data[i].harvest_added_to_blockchain_by%>" data-harvest_blockchain_uuid="<%=data[i].harvest_blockchain_uuid%>" data-harvest_user="<%=data[i].harvest_user%>" data-year_established="<%=data[i].year_established%>" data-covid19_response="<%=data[i].covid19_response%>" data-logdatetime="<%=data[i].logdatetime%>" data-lastmodifieddatetime="<%=data[i].lastmodifieddatetime%>" title="Edit">
+                <a onclick="ShowModal(this, 'update', 'Edit Harvest Entry','editCSS')" class="btn btn-xs btn-info edit" style="background-color: rgb(0, 160, 246);" id="<%= (" harvest_edit_ " + data[i].harvest_logid) %>" data-harvest_logid="<%= data[i].harvest_logid%>" data-harvest_suppliershortcode="<%=data[i].harvest_supplierShortcode%>" data-harvest_suppliername="<%=data[i].harvest_supplierName%>" data-harvest_farmername="<%=data[i].harvest_farmerName%>" data-harvest_supplieraddress="<%=data[i].harvest_supplierAddress%>" data-harvest_producename="<%=data[i].harvest_produceName%>" data-harvest_photohash="<%=data[i].harvest_image_url%>" data-harvest_timestamp="<%=data[i].harvest_TimeStamp%>" data-harvest_capturetime="<%=data[i].harvest_CaptureTime%>" data-harvest_description="<%=data[i].harvest_Description%>" data-harvest_geolocation="<%=data[i].harvest_geolocation%>" data-harvest_quantity="<%=data[i].harvest_quantity%>" data-harvest_unitofmeasure="<%=data[i].harvest_unitOfMeasure%>" data-harvest_description_json="<%=data[i].harvest_description_json%>" data-harvest_batch_id="<%=data[i].harvest_batch_id%>" data-expected_storage_conditions="<%=data[i].expected_storage_conditions%>" data-harvest_blockchainhashid="<%=data[i].harvest_BlockchainHashID%>" data-harvest_blockchainhashdata="<%=data[i].harvest_BlockchainHashData%>" data-supplierproduce="<%=data[i].supplierproduce%>" data-harvest_bool_added_to_blockchain="<%=data[i].harvest_bool_added_to_blockchain%>" data-harvest_added_to_blockchain_date="<%=data[i].harvest_added_to_blockchain_date%>" data-harvest_added_to_blockchain_by="<%=data[i].harvest_added_to_blockchain_by%>" data-harvest_blockchain_uuid="<%=data[i].harvest_blockchain_uuid%>" data-harvest_user="<%=data[i].harvest_user%>" data-year_established="<%=data[i].year_established%>" data-covid19_response="<%=data[i].covid19_response%>" data-logdatetime="<%=data[i].logdatetime%>" data-lastmodifieddatetime="<%=data[i].lastmodifieddatetime%>" title="Edit">
                   <i class="far fa-edit"></i></a>
 
-                <a onclick="ShowModal(this, 'delete', 'Delete Harvest Entry','deleteCSS')" class="btn btn-xs btn-danger delete" id="<%= (" harvest_delete_ " + data[i].harvest_logid) %>" data-harvest_logid="<%= data[i].harvest_logid%>" data-harvest_suppliershortcode="<%=data[i].harvest_supplierShortcode%>" data-harvest_suppliername="<%=data[i].harvest_supplierName%>" data-harvest_farmername="<%=data[i].harvest_farmerName%>" data-harvest_supplieraddress="<%=data[i].harvest_supplierAddress%>" data-harvest_producename="<%=data[i].harvest_produceName%>" data-harvest_photohash="<%=data[i].harvest_image_url%>" data-harvest_timestamp="<%=data[i].harvest_TimeStamp%>" data-harvest_capturetime="<%=data[i].harvest_CaptureTime%>" data-harvest_description="<%=data[i].harvest_Description%>" data-harvest_geolocation="<%=data[i].harvest_geolocation%>" data-harvest_quantity="<%=data[i].harvest_quantity%>" data-harvest_unitofmeasure="<%=data[i].harvest_unitOfMeasure%>" data-harvest_description_json="<%=data[i].harvest_description_json%>" data-harvest_blockchainhashid="<%=data[i].harvest_BlockchainHashID%>" data-harvest_blockchainhashdata="<%=data[i].harvest_BlockchainHashData%>" data-supplierproduce="<%=data[i].supplierproduce%>" data-harvest_bool_added_to_blockchain="<%=data[i].harvest_bool_added_to_blockchain%>" data-harvest_added_to_blockchain_date="<%=data[i].harvest_added_to_blockchain_date%>" data-harvest_added_to_blockchain_by="<%=data[i].harvest_added_to_blockchain_by%>" data-harvest_blockchain_uuid="<%=data[i].harvest_blockchain_uuid%>" data-harvest_user="<%=data[i].harvest_user%>" data-year_established="<%=data[i].year_established%>" data-covid19_response="<%=data[i].covid19_response%>" data-logdatetime="<%=data[i].logdatetime%>" data-lastmodifieddatetime="<%=data[i].lastmodifieddatetime%>" title="Delete">
+                <a onclick="ShowModal(this, 'delete', 'Delete Harvest Entry','deleteCSS')" class="btn btn-xs btn-danger delete" id="<%= (" harvest_delete_ " + data[i].harvest_logid) %>" data-harvest_logid="<%= data[i].harvest_logid%>" data-harvest_suppliershortcode="<%=data[i].harvest_supplierShortcode%>" data-harvest_suppliername="<%=data[i].harvest_supplierName%>" data-harvest_farmername="<%=data[i].harvest_farmerName%>" data-harvest_supplieraddress="<%=data[i].harvest_supplierAddress%>" data-harvest_producename="<%=data[i].harvest_produceName%>" data-harvest_photohash="<%=data[i].harvest_image_url%>" data-harvest_timestamp="<%=data[i].harvest_TimeStamp%>" data-harvest_capturetime="<%=data[i].harvest_CaptureTime%>" data-harvest_description="<%=data[i].harvest_Description%>" data-harvest_geolocation="<%=data[i].harvest_geolocation%>" data-harvest_quantity="<%=data[i].harvest_quantity%>" data-harvest_unitofmeasure="<%=data[i].harvest_unitOfMeasure%>" data-harvest_description_json="<%=data[i].harvest_description_json%>" data-harvest_batch_id="<%=data[i].harvest_batch_id%>" data-expected_storage_conditions="<%=data[i].expected_storage_conditions%>" data-harvest_blockchainhashid="<%=data[i].harvest_BlockchainHashID%>" data-harvest_blockchainhashdata="<%=data[i].harvest_BlockchainHashData%>" data-supplierproduce="<%=data[i].supplierproduce%>" data-harvest_bool_added_to_blockchain="<%=data[i].harvest_bool_added_to_blockchain%>" data-harvest_added_to_blockchain_date="<%=data[i].harvest_added_to_blockchain_date%>" data-harvest_added_to_blockchain_by="<%=data[i].harvest_added_to_blockchain_by%>" data-harvest_blockchain_uuid="<%=data[i].harvest_blockchain_uuid%>" data-harvest_user="<%=data[i].harvest_user%>" data-year_established="<%=data[i].year_established%>" data-covid19_response="<%=data[i].covid19_response%>" data-logdatetime="<%=data[i].logdatetime%>" data-lastmodifieddatetime="<%=data[i].lastmodifieddatetime%>" title="Delete">
                   <i class="far fa-trash-alt"></i></a>
               </div>
             </td>
@@ -84,7 +300,7 @@
                 <a href="<%=data[i].blockchain_explorer_url%>" class="btn btn-block btn-xs btn-success" target="_blank">
                   View on Blockchain</a>
                 <%}else{ %>
-                <a onclick="addToBlockchain(this)" class="btn btn-block btn-xs btn-success blockchain addHarvestToBlockchainBtn" id="<%= (" harvest_add_blockchain_ " + data[i].harvest_logid) %>" data-harvest_logid="<%= data[i].harvest_logid%>" data-harvest_suppliershortcode="<%=data[i].harvest_supplierShortcode%>" data-harvest_suppliername="<%=data[i].harvest_supplierName%>" data-harvest_farmername="<%=data[i].harvest_farmerName%>" data-harvest_supplieraddress="<%=data[i].harvest_supplierAddress%>" data-harvest_producename="<%=data[i].harvest_produceName%>" data-harvest_photohash="<%=data[i].harvest_image_url%>" data-harvest_timestamp="<%=data[i].harvest_TimeStamp%>" data-harvest_capturetime="<%=data[i].harvest_CaptureTime%>" data-harvest_description="<%=data[i].harvest_Description%>" data-harvest_geolocation="<%=data[i].harvest_geolocation%>" data-harvest_quantity="<%=data[i].harvest_quantity%>" data-harvest_unitofmeasure="<%=data[i].harvest_unitOfMeasure%>" data-harvest_description_json="<%=data[i].harvest_description_json%>" data-harvest_blockchainhashid="<%=data[i].harvest_BlockchainHashID%>" data-harvest_blockchainhashdata="<%=data[i].harvest_BlockchainHashData%>" data-supplierproduce="<%=data[i].supplierproduce%>" data-harvest_bool_added_to_blockchain="<%=data[i].harvest_bool_added_to_blockchain%>" data-harvest_added_to_blockchain_date="<%=data[i].harvest_added_to_blockchain_date%>" data-harvest_added_to_blockchain_by="<%=data[i].harvest_added_to_blockchain_by%>" data-harvest_blockchain_uuid="<%=data[i].harvest_blockchain_uuid%>" data-harvest_user="<%=data[i].harvest_user%>" data-year_established="<%=data[i].year_established%>" data-covid19_response="<%=data[i].covid19_response%>" data-logdatetime="<%=data[i].logdatetime%>" data-lastmodifieddatetime="<%=data[i].lastmodifieddatetime%>">
+                <a onclick="addToBlockchain(this)" class="btn btn-block btn-xs btn-success blockchain addHarvestToBlockchainBtn" id="<%= (" harvest_add_blockchain_ " + data[i].harvest_logid) %>" data-harvest_logid="<%= data[i].harvest_logid%>" data-harvest_suppliershortcode="<%=data[i].harvest_supplierShortcode%>" data-harvest_suppliername="<%=data[i].harvest_supplierName%>" data-harvest_farmername="<%=data[i].harvest_farmerName%>" data-harvest_supplieraddress="<%=data[i].harvest_supplierAddress%>" data-harvest_producename="<%=data[i].harvest_produceName%>" data-harvest_photohash="<%=data[i].harvest_image_url%>" data-harvest_timestamp="<%=data[i].harvest_TimeStamp%>" data-harvest_capturetime="<%=data[i].harvest_CaptureTime%>" data-harvest_description="<%=data[i].harvest_Description%>" data-harvest_geolocation="<%=data[i].harvest_geolocation%>" data-harvest_quantity="<%=data[i].harvest_quantity%>" data-harvest_unitofmeasure="<%=data[i].harvest_unitOfMeasure%>" data-harvest_description_json="<%=data[i].harvest_description_json%>" data-harvest_batch_id="<%=data[i].harvest_batch_id%>" data-expected_storage_conditions="<%=data[i].expected_storage_conditions%>" data-harvest_blockchainhashid="<%=data[i].harvest_BlockchainHashID%>" data-harvest_blockchainhashdata="<%=data[i].harvest_BlockchainHashData%>" data-supplierproduce="<%=data[i].supplierproduce%>" data-harvest_bool_added_to_blockchain="<%=data[i].harvest_bool_added_to_blockchain%>" data-harvest_added_to_blockchain_date="<%=data[i].harvest_added_to_blockchain_date%>" data-harvest_added_to_blockchain_by="<%=data[i].harvest_added_to_blockchain_by%>" data-harvest_blockchain_uuid="<%=data[i].harvest_blockchain_uuid%>" data-harvest_user="<%=data[i].harvest_user%>" data-year_established="<%=data[i].year_established%>" data-covid19_response="<%=data[i].covid19_response%>" data-logdatetime="<%=data[i].logdatetime%>" data-lastmodifieddatetime="<%=data[i].lastmodifieddatetime%>">
                   Add to Blockchain</a>
                 <% } %>
               </div>
@@ -117,8 +333,8 @@
           <div class="modal-body">
             <div id="modalBodyContainer" class="classIDThatContainstheContentsforModal">
               <div class="modal-column">
-                <div class="form-group">
-                  <label for="viewmodal_harvest_suppliershortcode">Supplier Shortcode</label>
+                <div class="form-group" style="display: none;">
+                  <label for="viewmodal_harvest_suppliershortcode" data-i18n="supplier_shortcode">Supplier Shortcode</label>
                   <select class="form-control" name="viewmodal_harvest_suppliershortcode" id="viewmodal_harvest_suppliershortcode">
                     <option value="" selected disabled>Choose Supplier...</option>
                     <option>BGSM</option>
@@ -131,10 +347,10 @@
                   </select>
                 </div>
 
-                <div class="form-group">
-                  <label for="viewmodal_harvest_suppliername">Farm Name</label>
+                <div class="form-group" style="display: none;">
+                  <label for="viewmodal_harvest_suppliername" data-i18n="farm_name">Farm Name</label>
                   <select class="form-control" name="viewmodal_harvest_suppliername" id="viewmodal_harvest_suppliername">
-                    <option value="" selected disabled>Farm Name</option>
+                    <option value="FoodPrint Test Farm" selected>FoodPrint Test Farm</option>
                     <option>Bergsoom Farm</option>
                     <option>Eikelaan Farm</option>
                     <option>FoodPrint Test Farm</option>
@@ -147,63 +363,26 @@
 
 
                 <div class="form-group">
-                  <label for="viewmodal_harvest_producename">Produce Name</label>
-                  <select class="form-control" id="viewmodal_harvest_producename" name="viewmodal_harvest_producename">
-                    <option value="" selected disabled>Choose Produce...</option>
-                  </select>
+                  <label for="viewmodal_harvest_producename" data-i18n="produce_name">Produce Name</label>
+                  <div class="input-wrapper-voice">
+                    <input type="text" class="form-control" id="viewmodal_harvest_producename" name="viewmodal_harvest_producename" placeholder="Enter crop name (e.g. Tomato)">
+                    <button type="button" class="btn btn-voice" onclick="startDictation('viewmodal_harvest_producename', this)" title="Speak"><i class="fas fa-microphone"></i></button>
+                  </div>
                 </div>
 
-                <div class="form-group">
+                <div class="form-group" style="display: none;">
                   <label for="viewmodal_supplierproduce">Supplier Produce Code</label>
-                  <select class="form-control" name="viewmodal_supplierproduce" id="viewmodal_supplierproduce">
-                    <!--Only sets to available values below on chosing produce above-->
-                    <option value="" selected disabled>Supplier Produce</option>
-                    <option>BGSM_Bergamot</option>
-                    <option>BGSM_Lemon</option>
-                    <option>BGSM_Mor</option>
-                    <option>BGSM_Oranges</option>
-                    <option>EKLN_Cauliflower</option>
-                    <option>EKLN_Eggs</option>
-                    <option>EKLN_Granadilla</option>
-                    <option>EKLN_Limes</option>
-                    <option>EKLN_Sorrel</option>
-                    <option>OZCF_Beetroot</option>
-                    <option>OZCF_Chard</option>
-                    <option>OZCF_Herbs</option>
-                    <option>OZCF_Leeks</option>
-                    <option>OZCF_Lettuce</option>
-                    <option>OZCF_Radish</option>
-                    <option>PEDI_Cabbage</option>
-                    <option>PEDI_Carrots</option>
-                    <option>PEDI_Onion</option>
-                    <option>PEDI_Turnips</option>
-                    <option>PEDI_Spinach</option>
-                    <option>QCGF_Basil</option>
-                    <option>QCGF_Beetroot</option>
-                    <option>QCGF_CayennePepper</option>
-                    <option>QCGF_Leeks</option>
-                    <option>QCGF_PakChoi</option>
-                    <option>QCGF_Parsley</option>
-                    <option>QCGF_Radish</option>
-                    <option>TEST_Beetroot</option>
-                    <option>WMNP_BabyMarrow</option>
-                    <option>WMNP_Basil</option>
-                    <option>WMNP_Cucumber</option>
-                    <option>WMNP_Fennel</option>
-                    <option>WMNP_GreenBeans</option>
-                    <option>WMNP_Radish</option>
-                  </select>
+                  <input type="text" class="form-control" name="viewmodal_supplierproduce" id="viewmodal_supplierproduce" value="TEST_PRODUCE">
                 </div>
 
-
-                <div class="form-group">
+                <div class="form-group" style="display: none;">
                   <label for="viewmodal_harvest_supplieraddress">Farmer Address</label>
-                  <input type="text" name="viewmodal_harvest_supplieraddress" class="form-control" id="viewmodal_harvest_supplieraddress" placeholder="Supplier Address">
+                  <input type="text" name="viewmodal_harvest_supplieraddress" class="form-control" id="viewmodal_harvest_supplieraddress" placeholder="Supplier Address" value="-">
                 </div>
 
-                <div class="form-group">
+                <div class="form-group" style="display: none;">
                   <label for="viewmodal_harvest_farmername">Farmer Name</label>
-                  <input type="text" name="viewmodal_harvest_farmername" class="form-control" id="viewmodal_harvest_farmername" placeholder="Farmer Name">
+                  <input type="text" name="viewmodal_harvest_farmername" class="form-control" id="viewmodal_harvest_farmername" placeholder="Farmer Name" value="-">
                 </div>
 
                 <div class="form-group" style="display: none;">
@@ -218,7 +397,7 @@
 
                 <!--NB name="viewmodal_harvest_photohash_uploaded_file" and enctype="multipart/form-data" on the from required for multer library-->
                 <div class="form-group">
-                  <label for="viewmodal_harvest_photohash">Harvest Photo</label>
+                  <label for="viewmodal_harvest_photohash" data-i18n="harvest_photo">Harvest Photo</label>
                   <input type="file" name="viewmodal_harvest_photohash_uploaded_file" class="form-control" id="viewmodal_harvest_photohash" placeholder="Photo hash" accept=".jpg, .jpeg, .png">
                   <div id="viewmodal_harvest_photoimageDiv">
                     <img id="viewmodal_harvest_photoimage" width='100%' alt="Harvest Image" />
@@ -226,7 +405,7 @@
                 </div>
 
                 <div class="form-group">
-                  <label for="viewmodal_harvest_timestamp">Harvest Timestamp</label>
+                  <label for="viewmodal_harvest_timestamp" data-i18n="harvest_timestamp">Harvest Timestamp</label>
                   <div class="input-group form_datetime" id="viewmodal_harvest_timestamp_datetimepicker" data-target-input="viewmodal_harvest_timestamp">
                     <input type="datetime-local" class="form-control" id="viewmodal_harvest_timestamp" name="viewmodal_harvest_timestamp" placeholder="Actual time of Harvest in the field (Harvest Timestamp)" data-target="#viewmodal_harvest_timestamp" />
                   </div>
@@ -241,23 +420,26 @@
                   </div>
                 </div>
 
-                <div class="form-group">
+                <div class="form-group" style="display: none;">
                   <label for="viewmodal_harvest_description">Description of Harvest</label>
-                  <input type="text" name="viewmodal_harvest_description" class="form-control" id="viewmodal_harvest_description" placeholder="Harvest Description">
+                  <input type="text" name="viewmodal_harvest_description" class="form-control" id="viewmodal_harvest_description" placeholder="Harvest Description" value="-">
                 </div>
 
-                <div class="form-group">
+                <div class="form-group" style="display: none;">
                   <label for="viewmodal_harvest_geolocation">Harvest Geolocation</label>
-                  <input type="text" name="viewmodal_harvest_geolocation" class="form-control" id="viewmodal_harvest_geolocation" placeholder="Harvest Geolocation">
+                  <input type="text" name="viewmodal_harvest_geolocation" class="form-control" id="viewmodal_harvest_geolocation" placeholder="Harvest Geolocation" value="-">
                 </div>
 
                 <div class="form-group">
-                  <label for="viewmodal_harvest_quantity">Produce Quantity</label>
-                  <input type="number" name="viewmodal_harvest_quantity" class="form-control" id="viewmodal_harvest_quantity" placeholder="Quantity of produce harvested">
+                  <label for="viewmodal_harvest_quantity" data-i18n="produce_quantity">Produce Quantity</label>
+                  <div class="input-wrapper-voice">
+                    <input type="text" name="viewmodal_harvest_quantity" class="form-control" id="viewmodal_harvest_quantity" placeholder="Quantity of produce harvested">
+                    <button type="button" class="btn btn-voice" onclick="startDictation('viewmodal_harvest_quantity', this)" title="Speak"><i class="fas fa-microphone"></i></button>
+                  </div>
                 </div>
 
                 <div class="form-group">
-                  <label for="viewmodal_harvest_unitofmeasure">Unit of Measure</label>
+                  <label for="viewmodal_harvest_unitofmeasure" data-i18n="unit_of_measure">Unit of Measure</label>
                   <select class="form-control" id="viewmodal_harvest_unitofmeasure" name="viewmodal_harvest_unitofmeasure">
                     <option value="" selected disabled>Choose Unit of Measure...</option>
                     <option>bunch</option>
@@ -267,7 +449,17 @@
                   </select>
                 </div>
 
-                <div class="form-group" id="viewmodal_harvest_description_jsonDiv">
+                <div class="form-group">
+                  <label for="viewmodal_harvest_batch_id">Harvest Batch ID / Crate Tag</label>
+                  <input type="text" name="viewmodal_harvest_batch_id" class="form-control" id="viewmodal_harvest_batch_id" placeholder="Crate/Batch Identifier">
+                </div>
+
+                <div class="form-group">
+                  <label for="viewmodal_expected_storage_conditions">Expected Storage Conditions</label>
+                  <input type="text" name="viewmodal_expected_storage_conditions" class="form-control" id="viewmodal_expected_storage_conditions" placeholder="e.g. Keep refrigerated below 4°C">
+                </div>
+
+                <div class="form-group" id="viewmodal_harvest_description_jsonDiv" style="display: none;">
                   <label>Additional Information</label> <br />
                   <!-- <input type="text" name="viewmodal_harvest_description_json" class="form-control" id="viewmodal_harvest_description_json" placeholder="Harvest Description JSON"> -->
                   <input type="checkbox" name="viewmodal_harvest_description_json[]" id="viewmodal_harvest_description_json_pestfree" value="Pesticide Free" /> Pesticide Free<br />
@@ -340,7 +532,36 @@
                   <input type="text" name="viewmodal_harvest_logid" class="form-control" id="viewmodal_harvest_logid" placeholder="Harvest ID">
                 </div>
 
-                <div class="form-check" id="harvestCheckDiv">
+                <div class="form-group" id="harvest_pesticides_used_div" style="margin-top:20px; padding-top: 15px; border-top: 1px dotted #ccc;">
+                  <label for="harvest_pesticides_used" style="font-weight:bold;">Did you add pesticides to this crop?</label>
+                  <select class="form-control" id="harvest_pesticides_used" name="harvest_pesticides_used">
+                    <option value="No" selected>No</option>
+                    <option value="Yes">Yes</option>
+                  </select>
+                </div>
+
+                <div class="form-group" id="harvest_pesticides_amount_div" style="display:none; padding-left: 15px; border-left: 3px solid #10B981;">
+                  <label for="harvest_pesticides_amount">How much pesticides were used?</label>
+                  <select class="form-control" id="harvest_pesticides_amount" name="harvest_pesticides_amount">
+                    <option value="LOW" selected>LOW</option>
+                    <option value="Medium">Medium</option>
+                    <option value="HIGH">HIGH</option>
+                  </select>
+                </div>
+
+                <script>
+                  document.getElementById('harvest_pesticides_used').addEventListener('change', function(e) {
+                    if(e.target.value === 'Yes') {
+                      document.getElementById('harvest_pesticides_amount_div').style.display = 'block';
+                      document.getElementById('harvest_pesticides_amount').setAttribute('required', 'required');
+                    } else {
+                      document.getElementById('harvest_pesticides_amount_div').style.display = 'none';
+                      document.getElementById('harvest_pesticides_amount').removeAttribute('required');
+                    }
+                  });
+                </script>
+
+                <div class="form-check" id="harvestCheckDiv" style="margin-top:20px;">
                   <input type="checkbox" class="form-check-input" id="harvestCheck" required>
                   <label class="form-check-label" for="harvestCheck">I confirm the above harvest entry is correct</label>
                 </div>
@@ -384,6 +605,76 @@
   <!-- Blockchain -->
 
   <script type="text/javascript">
+    const translations = {
+      en: {
+        "harvest_logbook": "Harvest Logbook",
+        "add_new_harvest": "Add New Harvest Entry",
+        "view_pdf": "View My Harvest Record (PDF)",
+        "supplier_shortcode": "Supplier Shortcode",
+        "farm_name": "Farm Name",
+        "produce_name": "Produce Name",
+        "produce_quantity": "Produce Quantity",
+        "unit_of_measure": "Unit of Measure",
+        "harvest_photo": "Harvest Photo",
+        "harvest_timestamp": "Harvest Timestamp"
+      },
+      te: {
+        "harvest_logbook": "హార్వెస్ట్ లాగ్‌బుక్",
+        "add_new_harvest": "కొత్త పంటను నమోదు చేయండి",
+        "view_pdf": "నా పంట రికార్డు (PDF) చూడండి",
+        "supplier_shortcode": "సప్లయర్ కోడ్",
+        "farm_name": "పొలం పేరు",
+        "produce_name": "పంట పేరు",
+        "produce_quantity": "పంట పరిమాణం",
+        "unit_of_measure": "కొలత యూనిట్",
+        "harvest_photo": "పంట ఫోటో",
+        "harvest_timestamp": "పంట కోసిన సమయం"
+      },
+      hi: {
+        "harvest_logbook": "फसल लॉगबुक",
+        "add_new_harvest": "नई फसल दर्ज करें",
+        "view_pdf": "मेरा फसल रिकॉर्ड (PDF) देखें",
+        "supplier_shortcode": "आपूर्तिकर्ता कोड",
+        "farm_name": "खेत का नाम",
+        "produce_name": "फसल का नाम",
+        "produce_quantity": "फसल की मात्रा",
+        "unit_of_measure": "माप की इकाई",
+        "harvest_photo": "फसल की तस्वीर",
+        "harvest_timestamp": "फसल का समय"
+      }
+    };
+
+    document.getElementById('languageSelector').addEventListener('change', function(e) {
+       const lang = e.target.value;
+       document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (translations[lang] && translations[lang][key]) {
+             el.innerText = translations[lang][key];
+          }
+       });
+    });
+
+    const quotes = [
+      '"Agriculture is our wisest pursuit, because it will in the end contribute most to real wealth, good morals, and happiness." - Thomas Jefferson',
+      '"The farmer has to be an optimist or he wouldn\'t still be a farmer." - Will Rogers',
+      '"Farming looks mighty easy when your plow is a pencil and you\'re a thousand miles from the corn field." - Dwight D. Eisenhower',
+      '"The ultimate goal of farming is not the growing of crops, but the cultivation and perfection of human beings." - Masanobu Fukuoka',
+      '"To everything there is a season, and a time to every purpose under the heaven." - Ecclesiastes 3:1'
+    ];
+
+    let currentQuoteIndex = 0;
+    const quoteElement = document.getElementById('dynamicQuote');
+    
+    setInterval(() => {
+        quoteElement.style.opacity = 0;
+        setTimeout(() => {
+            currentQuoteIndex = (currentQuoteIndex + 1) % quotes.length;
+            quoteElement.innerText = quotes[currentQuoteIndex];
+            quoteElement.style.opacity = 1;
+        }, 500); // Wait for fade out to switch text
+    }, 8000); // Switch quote every 8 seconds
+
+
     function addToBlockchain(obj_identifier) {
       var harvestLogid = $(obj_identifier).data('harvest_logid');
       var harvestAddBlockchainBtnId = "#harvest_add_blockchain_" + harvestLogid;
@@ -467,6 +758,9 @@
             $(harvestAddBlockchainBtnId).removeClass("spinner-spinner-border-sm");
             $(harvestAddBlockchainBtnId).html('Added to Blockchain...');
             console.log("updateHarvestAddBlockchainBtn updated for Harvest " + harvestLogid);
+            // Alert the user with the shiny new blockchain hash before reloading the table
+            alert("✅ Harvest entry successfully locked on the Algorand Testnet!\n\nTransaction Hash: " + res.transactionId);
+            window.location.reload();
           } else {
             // remove spinner from button
             $(harvestAddBlockchainBtnId).removeClass("spinner-border");
@@ -524,6 +818,8 @@
       var harvest_quantity = $(obj_identifier).data('harvest_quantity');
       var harvest_unitofmeasure = $(obj_identifier).data('harvest_unitofmeasure');
       var harvest_description_json = $(obj_identifier).data('harvest_description_json');
+      var harvest_batch_id = $(obj_identifier).data('harvest_batch_id');
+      var expected_storage_conditions = $(obj_identifier).data('expected_storage_conditions');
       var harvest_blockchainhashid = $(obj_identifier).data('harvest_blockchainhashid');
       var harvest_blockchainhashdata = $(obj_identifier).data('harvest_blockchainhashdata');
       var supplierproduce = $(obj_identifier).data('supplierproduce');
@@ -607,6 +903,8 @@
       $('#viewmodal_harvest_geolocation').val(harvest_geolocation);
       $('#viewmodal_harvest_quantity').val(harvest_quantity);
       $('#viewmodal_harvest_unitofmeasure').val(harvest_unitofmeasure);
+      $('#viewmodal_harvest_batch_id').val(harvest_batch_id);
+      $('#viewmodal_expected_storage_conditions').val(expected_storage_conditions);
       $('#viewmodal_harvest_description_json').val(harvest_description_json);
       $('#viewmodal_harvest_blockchainhashid').val(harvest_blockchainhashid);
       $('#viewmodal_harvest_blockchainhashdata').val(harvest_blockchainhashdata);
@@ -628,7 +926,8 @@
 
       if (action === 'add') {
         $("#modalBodyContainer :input").attr("disabled", false);
-        $("#modalBodyContainer :input").attr("required", true);
+        $("#modalBodyContainer :input:visible").attr("required", true);
+        $("#modalBodyContainer :input:hidden").attr("required", false);
         $('#viewmodal_harvest_covid19_response').attr("required", false);
         $('#viewmodal_harvest_year_established').attr("required", false);
 
@@ -664,98 +963,20 @@
         $("#viewmodal_harvest_blockchain_uuid").attr("required", false);
         $("#viewmodal_harvest_added_to_blockchain_by").attr("required", false);
 
-        //set farmer name and supplier produce code to read only
-        $('#viewmodal_harvest_suppliername').attr("style", "pointer-events: none; background-color: lightgrey;");
+        //set shortcode to read only, make sure farm name is accessible
+        $('#viewmodal_harvest_suppliershortcode').attr("style", "pointer-events: none; background-color: lightgrey;");
+        $('#viewmodal_harvest_suppliername').removeAttr("style");
         $('#viewmodal_supplierproduce').attr("style", "pointer-events: none; background-color: lightgrey;");
-        //Logic for dynamic dropdowns
-        //when supploer shortcode dropdown is selected
-        $('#viewmodal_harvest_suppliershortcode').change(function() {
-          //set farmer name based on chosen shortcode
-          if ($('#viewmodal_harvest_suppliershortcode').find(":selected").text() == 'BGSM') { //set farmer name
-            $('#viewmodal_harvest_suppliername').val('Bergsoom Farm').change()
-            //empty produce list
-            $("#viewmodal_harvest_producename").empty();
-            //reset value on produce code
-            $('select[name="viewmodal_supplierproduce"]').val("")
-            //append values to dropdown list
-            $("#viewmodal_harvest_producename").append(new Option("Select Produce", ""));
-            $("#viewmodal_harvest_producename").append(new Option("Bergamot", "Bergamot"));
-            $("#viewmodal_harvest_producename").append(new Option("Lemon", "Lemon"));
-            $("#viewmodal_harvest_producename").append(new Option("Mor", "Mor"));
-            $("#viewmodal_harvest_producename").append(new Option("Oranges", "Oranges"));
-
-
-          } else if ($('#viewmodal_harvest_suppliershortcode').find(":selected").text() == 'EKLN') {
-            $('#viewmodal_harvest_suppliername').val('Eikelaan Farm').change()
-            $("#viewmodal_harvest_producename").empty();
-            $('select[name="viewmodal_supplierproduce"]').val("")
-            $("#viewmodal_harvest_producename").append(new Option("Select Produce", ""));
-            $("#viewmodal_harvest_producename").append(new Option("Cauliflower", "Cauliflower"));
-            $("#viewmodal_harvest_producename").append(new Option("Eggs", "Eggs"));
-            $("#viewmodal_harvest_producename").append(new Option("Granadilla", "Granadilla"));
-            $("#viewmodal_harvest_producename").append(new Option("Limes", "Limes"));
-            $("#viewmodal_harvest_producename").append(new Option("Sorrel", "Sorrel"));
-          } else if ($('#viewmodal_harvest_suppliershortcode').find(":selected").text() == 'OZCF') {
-            $('#viewmodal_harvest_suppliername').val('Oranjezicht City Farm').change()
-            $("#viewmodal_harvest_producename").empty();
-            $('select[name="viewmodal_supplierproduce"]').val("")
-            $("#viewmodal_harvest_producename").append(new Option("Select Produce", ""));
-            $("#viewmodal_harvest_producename").append(new Option("Beetroot", "Beetroot"));
-            $("#viewmodal_harvest_producename").append(new Option("Chard", "Chard"));
-            $("#viewmodal_harvest_producename").append(new Option("Herbs", "Herbs"));
-            $("#viewmodal_harvest_producename").append(new Option("Leeks", "Leeks"));
-            $("#viewmodal_harvest_producename").append(new Option("Lettuce", "Lettuce"));
-            $("#viewmodal_harvest_producename").append(new Option("Radish", "Radish"));
-
-          } else if ($('#viewmodal_harvest_suppliershortcode').find(":selected").text() == 'PEDI') {
-            $('#viewmodal_harvest_suppliername').val('Pedi AgriHub').change()
-            $("#viewmodal_harvest_producename").empty();
-            $('select[name="viewmodal_supplierproduce"]').val("")
-            $("#viewmodal_harvest_producename").append(new Option("Select Produce", ""));
-            $("#viewmodal_harvest_producename").append(new Option("Cabbage", "Cabbage"));
-            $("#viewmodal_harvest_producename").append(new Option("Carrots", "Carrots"));
-            $("#viewmodal_harvest_producename").append(new Option("Onion", "Onion"));
-            $("#viewmodal_harvest_producename").append(new Option("Turnips", "Turnips"));
-            $("#viewmodal_harvest_producename").append(new Option("Spinach", "Spinach"));
-
-          } else if ($('#viewmodal_harvest_suppliershortcode').find(":selected").text() == 'QCGF') {
-            $('#viewmodal_harvest_suppliername').val('Quick Crop Growers Farm').change()
-            $("#viewmodal_harvest_producename").empty();
-            $('select[name="viewmodal_supplierproduce"]').val("")
-            $("#viewmodal_harvest_producename").append(new Option("Select Produce", ""));
-            $("#viewmodal_harvest_producename").append(new Option("Basil", "Basil"));
-            $("#viewmodal_harvest_producename").append(new Option("Beetroot", "Beetroot"));
-            $("#viewmodal_harvest_producename").append(new Option("CayennePepper", "CayennePepper"));
-            $("#viewmodal_harvest_producename").append(new Option("Leeks", "Leeks"));
-            $("#viewmodal_harvest_producename").append(new Option("PakChoi", "PakChoi"));
-            $("#viewmodal_harvest_producename").append(new Option("Parsley", "Parsley"));
-            $("#viewmodal_harvest_producename").append(new Option("Radish", "Radish"));
-
-          } else if ($('#viewmodal_harvest_suppliershortcode').find(":selected").text() == 'TEST') {
-            $('#viewmodal_harvest_suppliername').val('FoodPrint Test Farm').change()
-            $("#viewmodal_harvest_producename").empty();
-            $('select[name="viewmodal_supplierproduce"]').val("")
-            $("#viewmodal_harvest_producename").append(new Option("Select Produce", ""));
-            $("#viewmodal_harvest_producename").append(new Option("Beetroot", "Beetroot"));
-          } else if ($('#viewmodal_harvest_suppliershortcode').find(":selected").text() == 'WMNP') {
-            $('#viewmodal_harvest_suppliername').val('White Mountain Natural Produce').change()
-            $("#viewmodal_harvest_producename").empty();
-            $('select[name="viewmodal_supplierproduce"]').val("")
-            $("#viewmodal_harvest_producename").append(new Option("Select Produce", ""));
-            $("#viewmodal_harvest_producename").append(new Option("BabyMarrow", "BabyMarrow"));
-            $("#viewmodal_harvest_producename").append(new Option("Basil", "Basil"));
-            $("#viewmodal_harvest_producename").append(new Option("Cucumber", "Cucumber"));
-            $("#viewmodal_harvest_producename").append(new Option("Fennel", "Fennel"));
-            $("#viewmodal_harvest_producename").append(new Option("GreenBeans", "GreenBeans"));
-            $("#viewmodal_harvest_producename").append(new Option("Radish", "Radish"));
-
-          }
+        //Logic for dynamic text inputs (no complex dropdown generation needed anymore)
+        $('#viewmodal_harvest_suppliername').change(function() {
+          // Keep farmname default to BGSM for safe backend submission if needed
+          $('#viewmodal_harvest_suppliershortcode').val('BGSM').change();
         });
-        //when produce name is selected set produce shortcode val
+        //when produce name is typed, set produce shortcode val
         $('#viewmodal_harvest_producename').change(function() {
           //set supplier produce code based on chosen shortcode and produce
-          let shortcode = $('#viewmodal_harvest_suppliershortcode').find(":selected").text();
-          let produce = $('#viewmodal_harvest_producename').find(":selected").text();
+          let shortcode = $('#viewmodal_harvest_suppliershortcode').find(":selected").text() || 'FARM';
+          let produce = $('#viewmodal_harvest_producename').val();
           //apply to supplier produce code
           $('#viewmodal_supplierproduce').val(shortcode + "_" + produce).change()
         });
@@ -880,6 +1101,52 @@
 
       // show modal
       $('#harvestViewModal').modal('show');
+    }
+
+    // Web Speech API for Multi-lingual Voice Dictation
+    function startDictation(targetId, btnElement) {
+      if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+        alert("Your browser does not support Voice Dictation. Please use Google Chrome or Edge.");
+        return;
+      }
+      
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const recognition = new SpeechRecognition();
+      
+      // Determine language from the language selector dropdown
+      const langMap = {
+        'en': 'en-US',
+        'te': 'te-IN',
+        'hi': 'hi-IN'
+      };
+      
+      const selectedLang = document.getElementById('languageSelector').value || 'en';
+      recognition.lang = langMap[selectedLang] || 'en-US';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+      
+      // Add visual pulse effect
+      btnElement.classList.add('voice-pulse');
+      
+      recognition.start();
+      
+      recognition.onresult = function(event) {
+        const transcript = event.results[0][0].transcript;
+        document.getElementById(targetId).value = transcript;
+        btnElement.classList.remove('voice-pulse');
+      };
+      
+      recognition.onerror = function(event) {
+        console.error("Speech recognition error:", event.error);
+        if(event.error !== "no-speech") {
+            alert("Microphone error: " + event.error);
+        }
+        btnElement.classList.remove('voice-pulse');
+      };
+
+      recognition.onend = function() {
+        btnElement.classList.remove('voice-pulse');
+      };
     }
   </script>
 </body>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <%- include('partials/head'); %>
+</head>
+
+<body>
+  <div class="probootstrap-loader"></div>
+
+  <header role="banner" class="probootstrap-header">
+    <%- include('partials/header'); %>
+  </header>
+
+  <div class="container storagelogbook" style="width: 100%;">
+    <div class="title col-12 title-global-container">
+      <h3 class="title-global">Transport Logbook</h3>
+    </div>
+    <div class="buttons">
+      <a class="btn btn-primary btn-sm" onclick="ShowTransportModal()">Log New Transport</a>
+    </div>
+
+    <%- include('partials/notificationbar'); %>
+    <br>
+    
+    <div class="table-container">
+      <table class="table table-hover table-condensed table-responsive" id="transporttable">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Transport ID</th>
+            <th scope="col">Transport Datetime</th>
+            <th scope="col">Vehicle Number</th>
+            <th scope="col">Produce</th>
+            <th scope="col">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if(data && data.length){
+              for(var i = 0; i< data.length; i++) {%>
+          <tr>
+            <td scope="row" style="width: 2%;">
+              <%= (i+1) %>
+            </td>
+            <td style="width: 20%;">
+              <%= data[i].transport_logid %>
+            </td>
+            <td style="width: 20%;">
+              <%= data[i].transport_TimeStamp %>
+            </td>
+            <td style="width: 15%;">
+              <%= data[i].vehicle_number %>
+            </td>
+            <td style="width: 13%;">
+              <%= data[i].supplierproduce %>
+            </td>
+            <td style="width: 15%;">
+              <div class="btn-group-sm">
+                <% if(data[i].transport_bool_added_to_blockchain!=='false'){%>
+                <a href="<%=data[i].blockchain_explorer_url%>" class="btn btn-xs btn-success" target="_blank" style="padding-right: 18px; width: 100%; padding-left: 20px; background-color: rgb(16, 202, 16); margin-bottom: 5px;">
+                  View on Blockchain</a>
+                <%}else{ %>
+                <a class="btn btn-xs btn-success disabled" style="padding-right: 22px; padding-left: 20px; width: 100%; margin-bottom: 5px;">
+                  Logged securely</a>
+                <% } %>
+                <a onclick="VerifySelectedOrigin('<%=data[i].harvest_logid%>')" class="btn btn-xs btn-warning verify" title="Verify Origin" style="width: 100%;"><i class="fas fa-check-circle"></i> Verify Origin</a>
+              </div>
+            </td>
+          </tr>
+          <% }
+           }else{ %>
+          <tr>
+            <td colspan="6">No Active Transports Found</td>
+          </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Modal View Transport-->
+  <form id="transportModalForm" action="/app/transport/save" method="post">
+    <div class="modal fade" id="transportViewModal" tabindex="-1" role="dialog" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="transportModalLabel">Log Transport Entry</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            
+            <div class="form-group" id="viewmodal_harvest_logidSelectDiv">
+                <label for="viewmodal_harvest_logidSelect">Select Harvest ID (from Farmer)</label>
+                <div class="input-group">
+                  <select class="form-control" name="viewmodal_harvest_logidSelect" id="viewmodal_harvest_logidSelect" required style="width:75%;">
+                  <option value="" selected disabled>Select Harvest ID...</option>
+                  <% if(typeof harvest_data != "undefined" && harvest_data.length){
+                      for(var i = 0; i< harvest_data.length; i++) {%>
+                  <option value="<%=harvest_data[i].harvest_logid%>"><%= harvest_data[i].harvest_TimeStamp +  " / "  + harvest_data[i].supplierproduce %></option>
+                  <% }
+                      }else{ %>
+                  <option>No data available</option>
+                  <% } %>
+                  </select>
+                  <div class="input-group-append">
+                    <button class="btn btn-warning" type="button" onclick="VerifySelectedOrigin()">Verify Origin</button>
+                  </div>
+                </div>
+            </div>
+
+            <!-- Hidden field that auto populates -->
+            <input type="hidden" name="viewmodal_supplierproduce" id="viewmodal_supplierproduce">
+
+            <div class="form-group">
+                <label for="viewmodal_vehicle_number">Vehicle Registration Number</label>
+                <input type="text" name="viewmodal_vehicle_number" class="form-control" id="viewmodal_vehicle_number" placeholder="e.g. CA 123-456" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="viewmodal_transporter_name">Transporter Company / Name</label>
+                <input type="text" name="viewmodal_transporter_name" class="form-control" id="viewmodal_transporter_name" placeholder="e.g. FastFreight Logistics" required>
+            </div>
+
+            <div class="form-group">
+                <label for="viewmodal_transport_quantity">Quantity / Weight Loaded</label>
+                <input type="text" name="viewmodal_transport_quantity" class="form-control" id="viewmodal_transport_quantity" placeholder="e.g. 500 kg" required>
+            </div>
+
+            <div class="form-group">
+                <label for="viewmodal_transport_TimeStamp">Transport Loading Time</label>
+                <input type="datetime-local" class="form-control" id="viewmodal_transport_TimeStamp" name="viewmodal_transport_TimeStamp" required />
+            </div>
+
+          </div>
+          <div class="modal-footer" id="modalFooter">
+            <button type="submit" class="btn btn-primary">Lock Transport Record</button>
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <!-- Modal Verify Origin -->
+  <div class="modal fade" id="verifyOriginModal" tabindex="-1" role="dialog" aria-labelledby="verifyOriginLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header" style="background: #28a745; color: white;">
+          <h5 class="modal-title" id="verifyOriginLabel">Upstream Verification</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="color: white;">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body" id="verifyOriginContent">
+          Loading...
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- End Modal Verify Origin -->
+
+  <%- include('partials/footer'); %>
+
+  <script src="/js/scripts.min.js"></script>
+  <script src="/js/main.min.js"></script>
+
+  <script type="text/javascript">
+    function ShowTransportModal() {
+        // Dynamic dropdown logic
+        $('#viewmodal_harvest_logidSelect').change(function() {
+          let harvest_id_arr = $('#viewmodal_harvest_logidSelect option:selected').text().split(" / ");
+          let supplier_produce = harvest_id_arr[1];
+          $('#viewmodal_supplierproduce').val(supplier_produce);
+        });
+        
+        $('#transportViewModal').modal('show');
+    }
+
+    function VerifySelectedOrigin(predefinedId = null) {
+      let harvest_logid = predefinedId || $('#viewmodal_harvest_logidSelect').val();
+      if (!harvest_logid || harvest_logid === 'undefined') {
+        alert('Please select a Harvest ID first or ensure this transport has an associated Harvest ID.');
+        return;
+      }
+      $('#verifyOriginContent').html('Loading...');
+      $('#verifyOriginModal').modal('show');
+      $.get('/app/storage/upstream/' + harvest_logid, function(data) {
+        if(data) {
+          let html = `
+            <p><strong>Farmer Name:</strong> ${data.harvest_farmerName || 'N/A'}</p>
+            <p><strong>Produce:</strong> ${data.harvest_produceName || 'N/A'}</p>
+            <p><strong>Quantity:</strong> ${data.harvest_quantity || 'N/A'} ${data.harvest_unitOfMeasure || ''}</p>
+            <p><strong>Expected Storage Conditions:</strong> ${data.expected_storage_conditions || 'None specified'}</p>
+            <p><strong>Harvest Batch ID:</strong> ${data.harvest_batch_id || 'N/A'}</p>
+            <p><strong>Harvest Datetime:</strong> ${data.harvest_TimeStamp || 'N/A'}</p>
+            <p><strong>Description:</strong> ${data.harvest_Description || 'N/A'}</p>
+          `;
+          $('#verifyOriginContent').html(html);
+        } else {
+          $('#verifyOriginContent').html('<div class="alert alert-danger">Harvest data not found!</div>');
+        }
+      }).fail(function() {
+        $('#verifyOriginContent').html('<div class="alert alert-danger">Failed to fetch upstream data.</div>');
+      });
+    }
+  </script>
+</body>
+</html>

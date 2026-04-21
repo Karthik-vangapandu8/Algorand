@@ -105,6 +105,22 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.STRING(255),
         allowNull: true,
       },
+      market_image_url: {
+        type: DataTypes.STRING(255),
+        allowNull: true,
+      },
+      upstream_batch_id: {
+        type: DataTypes.STRING(255),
+        allowNull: true,
+      },
+      condition_on_receipt: {
+        type: DataTypes.STRING(255),
+        allowNull: true,
+      },
+      upstream_verified: {
+        type: DataTypes.STRING(255),
+        allowNull: true,
+      },
     },
     {
       sequelize,
